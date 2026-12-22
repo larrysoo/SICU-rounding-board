@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SICU Pathway</title>
+<style>
+:root{--bg:#F6F7F9;--card:#fff;--ink:#111827;--mute:#6B7280;--line:#E5E7EB;--acc:#1D4ED8;--ok:#047857;--okb:#ECFDF5;--warn:#B45309;--warnb:#FFFBEB;--bad:#B91C1C;--badb:#FEF2F2;--due:#1D4ED8;--dueb:#EFF6FF;--pal:#7C3AED;--palb:#F5F3FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC",sans-serif}
+a{color:var(--acc);text-decoration:none;cursor:pointer}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;color:var(--ink)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm{padding:3px 8px;font-size:12px}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:54px}
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:17px;margin:0;font-weight:700}
+.src{font-size:12px;color:var(--mute)}
+main{max-width:1320px;margin:0 auto;padding:18px 20px 80px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.sec h2{font-size:15px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:12.5px;margin:0 0 12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font-size:24px}
+.kpi span{font-size:12px;color:var(--mute)}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.p-ok{background:var(--okb);color:var(--ok)}.p-warn{background:var(--warnb);color:var(--warn)}.p-bad{background:var(--badb);color:var(--bad)}.p-due{background:var(--dueb);color:var(--due)}.p-none{background:#F3F4F6;color:var(--mute)}.p-pal{background:var(--palb);color:var(--pal)}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--badb);color:var(--bad);margin:2px 3px 0 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.scroll{overflow-x:auto}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:10px;overflow-x:auto}
+.kcol{background:#F9FAFB;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:80px}
+.kcol h3{font-size:12px;margin:2px 4px 8px;color:var(--mute);text-transform:uppercase}
+.kcard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:7px 9px;margin-bottom:7px;font-size:12.5px;cursor:pointer}
+.kcard b{font-size:13px}
+.bar{height:6px;background:#E5E7EB;border-radius:4px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--ok)}
+/* pathway map */
+.map{position:relative;overflow-x:auto}
+.mapin{position:relative;min-width:900px}
+.mhead{display:flex;height:26px;margin-left:230px;position:relative}
+.mhead div{position:absolute;font-size:11px;color:var(--mute);transform:translateX(-50%)}
+.lane{display:flex;align-items:stretch;border-top:1px solid var(--line);min-height:74px}
+.lab{width:230px;flex:none;padding:8px 10px 8px 0}
+.lab small{display:block;font-size:10.5px;color:var(--mute);font-weight:700;letter-spacing:.04em}
+.lab b{display:block;font-size:13px}
+.track{position:relative;flex:1}
+.seg{position:absolute;top:34px;height:6px;border-radius:3px}
+.ev{position:absolute;top:27px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #9CA3AF;background:#9CA3AF}
+.ev.met{background:var(--ok);box-shadow:0 0 0 1px var(--ok)}.ev.setback{background:var(--bad);box-shadow:0 0 0 1px var(--bad)}.ev.cp{background:#fff;box-shadow:0 0 0 2px var(--acc)}
+.evl{position:absolute;top:50px;font-size:10.5px;transform:translateX(-50%);white-space:nowrap;color:#374151;background:#fff;padding:0 2px}
+.evt{position:absolute;top:6px;font-size:10.5px;white-space:nowrap}
+.today{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);opacity:.5}
+.go{position:absolute;right:0;top:0;bottom:0;width:64px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:var(--ok);border-radius:10px;font-size:18px}
+.go.pal{background:var(--pal);font-size:12px;text-align:center}
+.cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.card h4{margin:0 0 4px;font-size:13.5px}
+.prob{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.prob h3{margin:0;font-size:15px}
+.br{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.br > div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.br > div.sel{outline:2px solid var(--acc)}
+.br ul{margin:4px 0 0;padding-left:16px}
+.abc{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.abc .card b.l{font-size:20px;margin-right:6px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.tl div{margin-bottom:8px;position:relative}
+.tl div:before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:#9CA3AF}
+.tl div.progress:before{background:var(--ok)}.tl div.setback:before{background:var(--bad)}.tl div.manual:before{background:var(--acc)}
+.muted{color:var(--mute)}
+.chips span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:0 6px 6px 0;font-size:12px;cursor:pointer;user-select:none}
+.chips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;z-index:10;overflow:auto}
+.modal > div{background:#fff;border-radius:14px;max-width:720px;width:100%;padding:18px 20px}
+.field{margin-bottom:10px}.field label{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
+.field input,.field select{width:100%}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.spark{font-variant-numeric:tabular-nums}
+.warnbox{background:var(--warnb);border:1px solid #FDE68A;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-bottom:12px}
+@media (max-width:700px){.br{grid-template-columns:1fr}.lab{width:150px}.mhead{margin-left:150px}}
+@media print{header.top button,.noprint{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>SICU Pathway</h1>
+  <span class="src" id="src"></span>
+  <span style="flex:1"></span>
+  <button id="bReload" title="Re-read the Rounding Board data on this device">Reload data</button>
+  <label class="src" style="cursor:pointer"><input type="file" id="fImport" accept=".json,application/json" hidden><u>Open Rounding Board export…</u></label>
+  <button id="bDemo">Demo data</button>
+  <button id="bExport" title="Save goals, problems and notes made here">Export pathway</button>
+  <label class="src" style="cursor:pointer"><input type="file" id="fPw" accept=".json,application/json" hidden><u>Import pathway…</u></label>
+</header>
+<main id="app"></main>
+<div id="modal"></div>
+<script src="engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var RB_KEY = 'larrys_sicu_rounds_v13_2b';   // Rounding Board data: read only, never written here
+  var PW_KEY = 'sicu_pathway_v1';             // this app's own data
+  var VERSION = '0.1.0';
+  var E = window.PW;
+
+  var RB = { patients: [], vsPresets: [] }, SRC = '';
+  var PWD = loadPw();
+  var S = Object.assign({}, E.DEFAULT_SETTINGS, PWD.settings || {});
+  S.obsDays = Object.assign({}, E.DEFAULT_SETTINGS.obsDays, (PWD.settings || {}).obsDays || {});
+
+  function loadPw() { try { var x = JSON.parse(localStorage.getItem(PW_KEY) || 'null'); if (x && x.patients) return x; } catch (e) {} return { version: 1, patients: {}, settings: {} }; }
+  function savePw() { PWD.updatedAt = new Date().toISOString(); localStorage.setItem(PW_KEY, JSON.stringify(PWD)); }
+  function pw(id) { if (!PWD.patients[id]) PWD.patients[id] = { track: 'lib', problems: [], situations: [], eras: null, abcdef: {}, wardExtra: [] }; return PWD.patients[id]; }
+  function uid(p) { return (p || 'x') + '_' + Math.random().toString(36).slice(2, 9); }
+  function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s) { return document.querySelector(s); }
+  function addDays(dk, n) { var d = new Date(dk + 'T00:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+  function shortDate(dk) { if (!dk) return ''; var d = new Date(dk + 'T00:00:00'); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function cls(c) { return 'p-' + (c || 'none'); }
+
+  function useRB(data, src) {
+    RB = { patients: (data && Array.isArray(data.patients)) ? data.patients : [], vsPresets: (data && data.vsPresets) || [] };
+    SRC = src; render();
+  }
+  function readLocalRB() {
+    try { var r = localStorage.getItem(RB_KEY); if (r) { useRB(JSON.parse(r), 'Rounding Board on this device'); return true; } } catch (e) {}
+    return false;
+  }
+  function activePatients() { return RB.patients.filter(function (p) { return !p.dispo && E.days(p).length; }).sort(function (a, b) { return String(a.bed || '').localeCompare(String(b.bed || ''), undefined, { numeric: true }); }); }
+  function findP(id) { return RB.patients.filter(function (p) { return p.id === id; })[0]; }
+
+  /* ================= Dashboard ================= */
+  function dashboard() {
+    var ps = activePatients();
+    if (!ps.length) return '<div class="sec empty">No patients found.<br><br>Open this page from the same site as the Rounding Board to read its data on this device, or use <b>Open Rounding Board export…</b> (Rounding Board → Export JSON), or try <b>Demo data</b>.</div>';
+    var sums = ps.map(function (p) { return E.summary(p, RB.vsPresets, S, PWD.patients[p.id]); });
+    var due = [], nr = 0, sb = 0, ready = 0, pal = 0, mv = 0, va = 0, rrt = 0;
+    sums.forEach(function (s) {
+      due = due.concat(s.due.map(function (d) { d.bed = s.bed; return d; }));
+      nr += s.notResp.length; sb += s.setbacks.length ? 1 : 0;
+      if (s.track === 'pal') pal++; else if (s.wardMet === s.wardTotal) ready++;
+      s.on.forEach(function (l) { if (l.id === 'mv') mv++; if (l.id === 'vaso') va++; if (l.id === 'rrt') rrt++; });
+    });
+    var h = '<div class="grid kpis" style="margin-bottom:16px">' +
+      kpi(due.length, 'Checkpoints due') + kpi(nr, 'Problems not responding') + kpi(sb, 'Beds with setback today') +
+      kpi(ready, 'Ward-ready') + kpi(pal, 'Palliative track') + kpi(mv + ' / ' + va + ' / ' + rrt, 'On MV / vasopressor / RRT') + '</div>';
+    // Kanban
+    h += '<div class="sec"><h2>Liberation board</h2><p class="sub">Each card is one bed × one organ support. Stage and blockers come from the Rounding Board data; thresholds: RASS &lt; ' + S.rassDeep + ', NE ≤ ' + S.neLow + ' µg/kg/min, CRRT trial-off criteria.</p><div class="kanban">';
+    E.STAGES.forEach(function (st) {
+      h += '<div class="kcol"><h3>' + esc(st) + '</h3>';
+      sums.forEach(function (s) {
+        if (s.track === 'pal') return;
+        s.lanes.forEach(function (l) {
+          if (l.stage !== st) return;
+          if (st === 'Liberated' && (E.days(findP(s.id)).length - 1 - l.obsEnd) > 2) return;
+          h += '<div class="kcard" style="border-left-color:' + l.color + '" data-go="' + esc(s.id) + '"><b>' + esc(s.bed) + '</b> · ' + esc(l.name) + '<div class="muted" style="font-size:11.5px">' + esc(l.current) + '</div>' +
+            l.blockers.map(function (b) { return '<span class="tag">' + esc(b) + '</span>'; }).join('') + '</div>';
+        });
+      });
+      h += '</div>';
+    });
+    h += '</div></div>';
+    // table
+    h += '<div class="sec"><h2>All patients</h2><div class="scroll"><table style="min-width:760px"><tr><th>Bed</th><th>Patient</th><th>ICU day</th><th>Track</th><th>Supports now</th><th>Problems</th><th>Ward readiness</th></tr>';
+    sums.forEach(function (s) {
+      var p = findP(s.id);
+      h += '<tr><td><b>' + esc(s.bed) + '</b></td><td><a data-go="' + esc(s.id) + '">' + esc(s.name || '(no name)') + '</a><div class="muted" style="font-size:12px">' + esc(p.admitDx || '') + '</div></td><td>D' + s.dayNo + '</td><td>' +
+        (s.track === 'pal' ? '<span class="pill p-pal">Palliative</span>' : '<span class="pill p-ok">Liberation</span>') + '</td><td>' +
+        (s.on.length ? s.on.map(function (l) { return '<span class="pill ' + (l.blockers.length ? 'p-warn' : 'p-due') + '">' + esc(l.name.replace('Renal replacement therapy', 'RRT').replace('Mechanical ventilation', 'MV').replace('Mechanical circulatory support', 'MCS').replace('Sedation infusion', 'Sedation')) + '</span>'; }).join(' ') : '<span class="muted">None</span>') + '</td><td>' +
+        (s.problems.filter(function (x) { return x.status !== 'resolved'; }).map(function (x) { var c = x.cycles[x.cycles.length - 1]; return '<div>' + esc(x.name) + ' <span class="pill ' + decCls(c && c.decision) + '">' + esc(c && c.decision ? E.decisionLabel(c.decision) : 'Pending') + '</span></div>'; }).join('') || '<span class="muted">—</span>') + '</td><td>' +
+        '<div class="row"><div class="bar" style="width:90px"><i style="width:' + Math.round(s.wardMet / Math.max(1, s.wardTotal) * 100) + '%"></i></div><span style="font-size:12px">' + s.wardMet + '/' + s.wardTotal + '</span></div></td></tr>';
+    });
+    h += '</table></div></div>';
+    // due + changes
+    h += '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class="sec"><h2>Checkpoints due</h2>' +
+      (due.length ? '<table>' + due.map(function (d) { return '<tr><td><b>' + esc(d.bed) + '</b></td><td><a data-go="' + esc(d.pid) + '">' + esc(d.prob) + '</a></td><td>' + shortDate(d.cpDk) + '</td></tr>'; }).join('') + '</table>' : '<p class="muted">None due.</p>') +
+      '</div><div class="sec"><h2>Changes since yesterday</h2>';
+    var any = false;
+    sums.forEach(function (s) { if (!s.changes.length) return; any = true; h += '<div style="margin-bottom:8px"><b>' + esc(s.bed) + '</b> ' + s.changes.map(function (c) { return '<span class="pill ' + (c.kind === 'progress' ? 'p-ok' : c.kind === 'setback' ? 'p-bad' : 'p-none') + '">' + esc(c.t) + '</span>'; }).join(' ') + '</div>'; });
+    h += (any ? '' : '<p class="muted">No changes detected.</p>') + '</div></div>';
+    return h;
+  }
+  function kpi(v, l) { return '<div class="kpi"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>'; }
+  function decCls(d) { return d === 'yes' ? 'p-ok' : d === 'partial' ? 'p-warn' : d === 'no' ? 'p-bad' : 'p-none'; }
+
+  /* ================= Patient page ================= */
+  function patientPage(id) {
+    var p = findP(id); if (!p) return '<div class="sec empty">Patient not found. <a href="#/">Back</a></div>';
+    var d = pw(id), ds = E.days(p), dk = ds[ds.length - 1];
+    var h = '<div class="row" style="margin-bottom:12px"><a href="#/">← Unit dashboard</a><span style="flex:1"></span>' +
+      '<span class="src">Track</span><button class="sm ' + (d.track !== 'pal' ? 'on' : '') + '" data-act="track" data-v="lib">Liberation → ward</button><button class="sm ' + (d.track === 'pal' ? 'on' : '') + '" data-act="track" data-v="pal">Palliative / comfort care</button></div>';
+    h += '<div class="sec"><div class="row"><h2 style="font-size:19px;margin:0">' + esc(p.bed) + ' · ' + esc(p.name || '') + '</h2><span class="pill p-none">ICU D' + ds.length + '</span>' +
+      (p.surgeries || []).slice(-1).map(function (s) { return '<span class="pill p-none">' + esc(s.proc) + ' · POD' + E.dayDiff(s.date, dk) + '</span>'; }).join('') + '</div>' +
+      '<p class="sub" style="margin:6px 0 0">' + esc(p.admitDx || '') + (p.weight_kg ? ' · ' + esc(p.weight_kg) + ' kg' : '') + ' · data through ' + esc(dk) + '</p></div>';
+    h += mapSection(p, d);
+    h += supportCards(p);
+    h += abcSection(p, d, dk);
+    h += problemSection(p, d);
+    h += erasSection(p, d, dk);
+    h += situationSection(p, d, dk);
+    h += wardSection(p, d);
+    h += rulesSection();
+    return h;
+  }
+
+  function mapSection(p, d) {
+    var ds = E.days(p), n = ds.length;
+    var lanes = E.supportLanes(p, RB.vsPresets, S);
+    d.problems.forEach(function (pr) { lanes.push(E.problemLane(p, pr)); });
+    var span = Math.max(n + 3, 7);
+    lanes.forEach(function (l) { if (l.target) span = Math.max(span, l.target + 2); if (l.obsEnd) span = Math.max(span, l.obsEnd + 1); l.events.forEach(function (e) { span = Math.max(span, e.d + 2); }); });
+    function X(i) { return (1 + i / span * 86).toFixed(2) + '%'; }
+    var h = '<div class="sec"><h2>Pathway map</h2><p class="sub">Each organ support and each problem is a line over ICU days; every line ends at ' + (d.track === 'pal' ? 'comfort care' : 'GO (ward)') + '. Supports come from the Rounding Board automatically; problems are the ones you add below.</p>' +
+      '<div class="map"><div class="mapin"><div class="mhead">';
+    for (var i = 0; i < span; i++) h += '<div style="left:' + X(i) + '">D' + (i + 1) + ' ' + (i < n ? shortDate(ds[i]) : '<span style="opacity:.5">' + shortDate(addDays(ds[0], i)) + '</span>') + '</div>';
+    h += '</div>';
+    if (!lanes.length) h += '<div class="empty">No organ support recorded and no problems added.</div>';
+    lanes.forEach(function (l) {
+      var stg = l.kind === 'problem' ? l.stageLabel : l.stage;
+      var pc = /Liberated|Responding|Resolved/.test(stg) ? 'p-ok' : /Observation|Weaning|Partial/.test(stg) ? 'p-warn' : /Not responding/.test(stg) ? 'p-bad' : stg === 'Acute' ? 'p-bad' : 'p-due';
+      h += '<div class="lane"><div class="lab"><small>' + esc(l.organ) + '</small><b>' + esc(l.name) + '</b><span class="pill ' + pc + '">' + esc(stg) + '</span>' +
+        l.blockers.map(function (b) { return '<span class="tag">' + esc(b) + '</span>'; }).join('') + '</div><div class="track">';
+      var end = l.off !== null && l.off !== undefined ? l.off : n - 1;
+      h += '<div class="seg" style="left:' + X(l.start) + ';width:calc(' + X(end) + ' - ' + X(l.start) + ');background:' + l.color + '"></div>';
+      if (l.off !== null && l.off !== undefined && l.obsEnd) h += '<div class="seg" style="left:' + X(l.off) + ';width:calc(' + X(l.obsEnd) + ' - ' + X(l.off) + ');background:repeating-linear-gradient(90deg,' + l.color + ' 0 6px,transparent 6px 10px)"></div>';
+      var tail = l.obsEnd || (l.onNow ? n - 1 : end);
+      h += '<div class="seg" style="left:' + X(tail) + ';width:calc(93% - ' + X(tail) + ');background:repeating-linear-gradient(90deg,#D1D5DB 0 4px,transparent 4px 9px)"></div>';
+      if (l.target) h += '<div class="evt" style="left:' + X(l.target) + '">⚑ target</div>';
+      l.events.forEach(function (e) { h += '<div class="ev ' + e.kind + '" style="left:' + X(e.d) + '"></div><div class="evl" style="left:' + X(e.d) + '">' + esc(e.label) + '</div>'; });
+      h += '<div class="today" style="left:' + X(n - 1) + '"></div></div></div>';
+    });
+    h += '</div></div><div class="row" style="justify-content:flex-end;margin-top:8px"><span class="go ' + (d.track === 'pal' ? 'pal' : '') + '" style="position:static;height:44px;width:auto;padding:0 18px">' + (d.track === 'pal' ? 'Comfort care' : 'GO → ward') + '</span></div></div>';
+    return h;
+  }
+
+  function supportCards(p) {
+    var lanes = E.supportLanes(p, RB.vsPresets, S);
+    if (!lanes.length) return '';
+    var h = '<div class="sec"><h2>Organ support</h2><p class="sub">Stage, what blocks the next step, and today\'s settings.</p><div class="grid cards">';
+    lanes.forEach(function (l) {
+      h += '<div class="card" style="border-top:3px solid ' + l.color + '"><h4>' + esc(l.name) + '</h4><span class="pill ' + (l.stage === 'Liberated' ? 'p-ok' : l.stage === 'Acute' ? 'p-bad' : l.stage === 'Observation' || l.stage === 'Weaning / trial' ? 'p-warn' : 'p-due') + '">' + esc(l.stage) + '</span>' +
+        '<div style="margin-top:6px;font-size:12.5px">' + esc(l.current) + '</div>' +
+        (l.blockers.length ? '<div style="margin-top:6px">' + l.blockers.map(function (b) { return '<span class="tag">' + esc(b) + '</span>'; }).join('') + '</div>' : (l.onNow ? '<div class="muted" style="font-size:12px;margin-top:6px">No auto blocker: screen for the next step.</div>' : '')) + '</div>';
+    });
+    return h + '</div></div>';
+  }
+
+  function abcSection(p, d, dk) {
+    var man = d.abcdef[dk] || {};
+    var a = E.abcdef(p, dk, RB.vsPresets, S, man);
+    var names = { A: 'Assess pain', B: 'Both SAT + SBT', C: 'Choice of sedation', D: 'Delirium', E: 'Early mobility', F: 'Family' };
+    var h = '<div class="sec"><h2>ABCDEF bundle today</h2><p class="sub">A–D read from the Rounding Board. E and F: tick when done.</p><div class="grid abc">';
+    'ABCDEF'.split('').forEach(function (k) {
+      var x = a[k];
+      h += '<div class="card"><div class="row"><b class="l">' + k + '</b><span style="font-size:12.5px">' + names[k] + '</span></div><span class="pill ' + cls(x.c) + '">' + esc(x.s) + '</span><div class="muted" style="font-size:12px;margin-top:4px">' + esc(x.t) + '</div>' +
+        (k === 'E' || k === 'F' ? '<label style="font-size:12px;display:block;margin-top:6px"><input type="checkbox" data-act="abc" data-k="' + k.toLowerCase() + '" data-dk="' + dk + '"' + (man[k.toLowerCase()] ? ' checked' : '') + '> Done today</label>' : '') + '</div>';
+    });
+    return h + '</div></div>';
+  }
+
+  function problemSection(p, d) {
+    var h = '<div class="sec"><div class="row"><h2 style="margin:0">Problems</h2><span style="flex:1"></span><button class="pri" data-act="addProb">+ Add problem</button></div><p class="sub" style="margin-top:6px">Each problem: intervention → expected response → checkpoint → Responding / Partial / Not responding → next step.</p>';
+    if (!d.problems.length) h += '<p class="muted">No problems yet. Add one, e.g. Infection / sepsis, Respiratory failure, Shock, AKI, Bleeding, or graft function after transplant.</p>';
+    d.problems.forEach(function (pr) {
+      var c = pr.cycles[pr.cycles.length - 1];
+      var tp = E.TEMPLATES[pr.tpl] || E.TEMPLATES.custom;
+      h += '<div class="prob"><div class="row"><small class="muted" style="font-weight:700">' + esc(pr.organ) + '</small><h3>' + esc(pr.name) + '</h3>' +
+        (pr.status === 'resolved' ? '<span class="pill p-ok">Resolved ' + shortDate(pr.resolvedDk) + '</span>' : '<span class="pill ' + decCls(c.decision) + '">' + (c.decision ? E.decisionLabel(c.decision) : 'Checkpoint ' + shortDate(c.cpDk)) + '</span>') +
+        '<span style="flex:1"></span>' + (pr.status !== 'resolved' ? '<button class="sm" data-act="resolve" data-id="' + pr.id + '">Mark resolved</button>' : '<button class="sm" data-act="reopen" data-id="' + pr.id + '">Reopen</button>') +
+        ' <button class="sm" data-act="delProb" data-id="' + pr.id + '">Delete</button></div>' +
+        '<div style="margin:6px 0;font-size:13px"><b>Intervention:</b> ' + esc(c.intv) + ' <span class="muted">· since ' + shortDate(c.startDk) + ', checkpoint ' + shortDate(c.cpDk) + ' (' + c.cpHours + ' h)' + (pr.cycles.length > 1 ? ' · cycle ' + pr.cycles.length : '') + '</span></div>';
+      // indicators
+      if (pr.ind.length) {
+        var ser = pr.ind.map(function (n) { return E.indicatorSeries(p, n, RB.vsPresets, pr.startDk); }).filter(Boolean);
+        var dks = ser.length ? ser[0].values : [];
+        h += '<div class="scroll"><table><tr><th>Expected response</th>' + dks.map(function (v) { return '<th>D' + v.n + '</th>'; }).join('') + '<th>Trend</th></tr>';
+        ser.forEach(function (s) {
+          h += '<tr><td>' + esc(s.name) + ' <span class="muted" style="font-size:11px">' + esc(s.unit) + '</span></td>' + s.values.map(function (v) { return '<td class="spark">' + (v.v === null ? '<span class="muted">—</span>' : esc(E.fmt(v.v))) + '</td>'; }).join('') +
+            '<td><span class="pill ' + (s.trend === 'Improving' ? 'p-ok' : s.trend === 'Worsening' ? 'p-bad' : 'p-none') + '">' + esc(s.trend) + '</span></td></tr>';
+        });
+        h += '</table></div>';
+      }
+      // branches
+      var br = [['yes', 'Responding', c.yes || tp.yes], ['partial', 'Partial', c.partial || tp.partial], ['no', 'Not responding', c.no || tp.no]];
+      h += '<div class="br">' + br.map(function (b) {
+        return '<div class="' + (c.decision === b[0] ? 'sel' : '') + '"><div class="row"><span class="pill ' + decCls(b[0]) + '">' + b[1] + '</span><span style="flex:1"></span>' +
+          (pr.status !== 'resolved' ? '<button class="sm" data-act="decide" data-id="' + pr.id + '" data-v="' + b[0] + '">' + (c.decision === b[0] ? '✓ Chosen' : 'Choose') + '</button>' : '') + '</div><ul>' + (b[2] || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div>';
+      if (c.decision && pr.status !== 'resolved') h += '<div class="row" style="margin-top:8px"><button class="sm" data-act="newCycle" data-id="' + pr.id + '">Next step: new intervention + checkpoint</button></div>';
+      if (pr.cycles.length > 1) h += '<details style="margin-top:8px"><summary class="muted" style="font-size:12px">Earlier cycles</summary>' + pr.cycles.slice(0, -1).map(function (x, i) { return '<div style="font-size:12.5px;margin-top:4px">' + (i + 1) + '. ' + esc(x.intv) + ' (' + shortDate(x.startDk) + ' → ' + shortDate(x.cpDk) + ') · <b>' + esc(x.decision ? E.decisionLabel(x.decision) : '—') + '</b>' + (x.note ? ' · ' + esc(x.note) : '') + '</div>'; }).join('') + '</details>';
+      h += '</div>';
+    });
+    return h + '</div>';
+  }
+
+  function erasSection(p, d, dk) {
+    var type = d.eras && d.eras.type !== undefined ? d.eras.type : E.guessEras(p);
+    var opts = '<option value="">None</option>' + Object.keys(E.ERAS).map(function (k) { return '<option value="' + k + '"' + (k === type ? ' selected' : '') + '>' + esc(E.ERAS[k].label) + '</option>'; }).join('');
+    var h = '<div class="sec"><div class="row"><h2 style="margin:0">ERAS goals</h2><span style="flex:1"></span><select data-act="erasType">' + opts + '</select></div>';
+    if (!type) return h + '<p class="sub" style="margin-top:6px">No operation matched. Pick a template if this is a postoperative patient.</p></div>';
+    var T = E.ERAS[type], sd = E.surgeryDate(p, type), pod = sd ? E.dayDiff(sd, dk) : null;
+    var st = (d.eras && d.eras.type === type && d.eras.status) || {};
+    h += '<p class="sub" style="margin-top:6px">' + esc(T.label) + (pod !== null ? ' · POD ' + pod : '') + ' · source: ' + esc(T.src) + (d.eras && d.eras.type === type ? '' : ' · template picked from the operation name') + '. Set each item\'s status.</p><table><tr><th>When</th><th>Goal</th><th>Status</th></tr>';
+    T.items.forEach(function (it, i) {
+      var v = st[i] || '';
+      h += '<tr><td style="white-space:nowrap">' + esc(it[0]) + '</td><td>' + esc(it[1]) + '</td><td><select data-act="erasSt" data-i="' + i + '" data-type="' + type + '">' +
+        ['', 'Met', 'Due', 'Behind', 'ICU deviation', 'N/A'].map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></td></tr>';
+    });
+    h += '</table>';
+    if (type === 'lt' || type === 'kt') h += '<p class="sub" style="margin-top:8px">Graft function: add the <b>' + (type === 'lt' ? 'Liver graft (EAD watch)' : 'Kidney graft (DGF watch)') + '</b> problem to put it on the pathway map. <button class="sm" data-act="addGraft" data-v="' + type + '">Add graft line</button></p>';
+    return h + '</div>';
+  }
+
+  function situationSection(p, d, dk) {
+    var ds = E.days(p), items = [];
+    ds.forEach(function (k, i) { if (i === 0) return; E.changes(p, k, RB.vsPresets).forEach(function (c) { items.push({ dk: k, t: c.t, kind: c.kind, auto: true }); }); });
+    d.situations.forEach(function (s) { items.push({ dk: s.dk, t: s.t, kind: 'manual', id: s.id }); });
+    items.sort(function (a, b) { return b.dk.localeCompare(a.dk); });
+    var h = '<div class="sec"><h2>Situations &amp; changes</h2><p class="sub">Changes found in the Rounding Board data each day, plus situations you add (family meeting, goals-of-care, consult, event).</p>' +
+      '<div class="row" style="margin-bottom:12px"><input type="date" id="sitDk" value="' + dk + '"><input id="sitT" placeholder="Add a situation…" style="flex:1;min-width:220px"><button class="pri" data-act="addSit">Add</button></div><div class="tl">';
+    if (!items.length) h += '<p class="muted">Nothing yet.</p>';
+    items.forEach(function (x) {
+      h += '<div class="' + x.kind + '"><span class="muted" style="font-size:12px">' + shortDate(x.dk) + ' · D' + E.dayNo(p, x.dk) + '</span> ' + esc(x.t) + (x.id ? ' <a class="muted" style="font-size:11px" data-act="delSit" data-id="' + x.id + '">remove</a>' : '') + '</div>';
+    });
+    return h + '</div></div>';
+  }
+
+  function wardSection(p, d) {
+    var w = E.wardReadiness(p, RB.vsPresets, S, d);
+    var h = '<div class="sec"><h2>' + (d.track === 'pal' ? 'Ward readiness (paused: palliative track)' : 'Ward readiness') + '</h2><table>';
+    w.forEach(function (x) { h += '<tr><td>' + (x.ok ? '✅' : '⬜') + '</td><td>' + esc(x.t) + '</td><td><span class="pill ' + (x.ok ? 'p-ok' : 'p-warn') + '">' + esc(x.s) + '</span>' + (x.manual ? ' <a class="muted" style="font-size:11px" data-act="toggleWard" data-id="' + x.id + '">toggle</a> <a class="muted" style="font-size:11px" data-act="delWard" data-id="' + x.id + '">remove</a>' : '') + '</td></tr>'; });
+    return h + '</table><div class="row" style="margin-top:8px"><input id="wardT" placeholder="Add an item, e.g. Ward bed accepted, Tracheostomy care plan" style="flex:1;min-width:220px"><button data-act="addWard">Add</button></div></div>';
+  }
+
+  function rulesSection() {
+    return '<details class="sec"><summary><b>Blocker rules and thresholds</b></summary><table style="margin-top:8px">' +
+      '<tr><td>Too deep</td><td>RASS &lt; <input type="number" step="1" data-set="rassDeep" value="' + S.rassDeep + '" style="width:60px"></td><td class="muted">Blocks SBT screen, sedation weaning, early mobility</td></tr>' +
+      '<tr><td>Low-dose norepinephrine</td><td>NE ≤ <input type="number" step="0.01" data-set="neLow" value="' + S.neLow + '" style="width:70px"> µg/kg/min</td><td class="muted">Above this, or any second vasopressor, blocks SBT, CRRT trial off, mobility</td></tr>' +
+      '<tr><td>SBT screen</td><td>FiO₂ ≤ <input type="number" data-set="fio2Screen" value="' + S.fio2Screen + '" style="width:60px">%, PEEP ≤ <input type="number" data-set="peepScreen" value="' + S.peepScreen + '" style="width:60px"></td><td class="muted">Plus RASS and vasopressor rules</td></tr>' +
+      '<tr><td>CRRT trial off</td><td>UO ≥ <input type="number" data-set="crrtUoPrev" value="' + S.crrtUoPrev + '" style="width:70px"> mL day before, or ≥ <input type="number" data-set="crrtUoDay" value="' + S.crrtUoDay + '" style="width:70px"> mL on the day</td><td class="muted">Also: no fluid overload (cumulative balance ≥ <input type="number" data-set="fluidOverloadPct" value="' + S.fluidOverloadPct + '" style="width:50px">% of weight), K⁺ ≤ 5.5, NE low dose. After 72 h RRT-free, UNDERSCORE ≥ 2 favours catheter removal; success = no RRT in 7 days.</td></tr>' +
+      '<tr><td>Observation window after removal</td><td colspan="2">Vasopressor ' + S.obsDays.vaso + ' d · MV ' + S.obsDays.mv + ' d · RRT ' + S.obsDays.rrt + ' d · Sedation ' + S.obsDays.sed + ' d</td></tr>' +
+      '</table><p class="sub" style="margin-top:8px">Changes are saved on this device only.</p></details>';
+  }
+
+  /* ================= Add problem modal ================= */
+  var draft = null;
+  function openAdd(pid, tplKey, cycleOf) {
+    var p = findP(pid), dk = E.lastDay(p);
+    var t = E.TEMPLATES[tplKey || 'sepsis'];
+    var prev = cycleOf ? pw(pid).problems.filter(function (x) { return x.id === cycleOf; })[0] : null;
+    draft = { pid: pid, tpl: tplKey || 'sepsis', cycleOf: cycleOf || null, organ: prev ? prev.organ : t.organ, name: prev ? prev.name : t.name, intv: prev ? '' : t.intv, ind: prev ? prev.ind.slice() : t.ind.slice(), cp: t.cp, startDk: dk, note: '' };
+    drawModal();
+  }
+  function drawModal() {
+    if (!draft) { $('#modal').innerHTML = ''; return; }
+    var all = Object.keys(E.IND);
+    var h = '<div class="modal"><div><h2 style="margin:0 0 10px">' + (draft.cycleOf ? 'Next step for ' + esc(draft.name) : 'Add problem') + '</h2>';
+    if (!draft.cycleOf) h += '<div class="field"><label>Template</label><div class="chips">' + Object.keys(E.TEMPLATES).map(function (k) { return '<span class="' + (draft.tpl === k ? 'on' : '') + '" data-act="tpl" data-v="' + k + '">' + esc(E.TEMPLATES[k].label) + '</span>'; }).join('') + '</div></div>' +
+      '<div class="row"><div class="field" style="flex:1"><label>Problem</label><input data-f="name" value="' + esc(draft.name) + '"></div><div class="field" style="width:200px"><label>Organ / group</label><input data-f="organ" value="' + esc(draft.organ) + '"></div></div>';
+    h += '<div class="field"><label>Intervention</label><input data-f="intv" value="' + esc(draft.intv) + '" placeholder="e.g. Meropenem + source control"></div>' +
+      '<div class="field"><label>Expected response: indicators to follow (from Rounding Board data)</label><div class="chips">' + all.map(function (k) { return '<span class="' + (draft.ind.indexOf(k) >= 0 ? 'on' : '') + '" data-act="ind" data-v="' + esc(k) + '">' + esc(k) + '</span>'; }).join('') + '</div></div>' +
+      '<div class="row"><div class="field"><label>Start</label><input type="date" data-f="startDk" value="' + esc(draft.startDk) + '"></div><div class="field"><label>Checkpoint</label><div class="chips">' + [24, 48, 72, 168].map(function (hh) { return '<span class="' + (draft.cp === hh ? 'on' : '') + '" data-act="cp" data-v="' + hh + '">' + (hh === 168 ? '7 d' : hh + ' h') + '</span>'; }).join('') + '</div></div></div>' +
+      (draft.cycleOf ? '<div class="field"><label>Why (note)</label><input data-f="note" value="' + esc(draft.note) + '" placeholder="e.g. PCT rising, new collection on CT"></div>' : '') +
+      '<div class="row" style="justify-content:flex-end"><button data-act="cancel">Cancel</button><button class="pri" data-act="saveProb">Save</button></div></div></div>';
+    $('#modal').innerHTML = h;
+  }
+  function saveDraft() {
+    var d = pw(draft.pid);
+    var cyc = { intv: draft.intv || '(not set)', startDk: draft.startDk, cpHours: draft.cp, cpDk: addDays(draft.startDk, Math.ceil(draft.cp / 24)), decision: null, note: draft.note };
+    if (draft.cycleOf) {
+      var pr = d.problems.filter(function (x) { return x.id === draft.cycleOf; })[0];
+      pr.ind = draft.ind; pr.cycles.push(cyc);
+    } else {
+      var t = E.TEMPLATES[draft.tpl];
+      cyc.yes = t.yes; cyc.partial = t.partial; cyc.no = t.no;
+      d.problems.push({ id: uid('pr'), tpl: draft.tpl, organ: draft.organ || 'OTHER', name: draft.name || 'Problem', ind: draft.ind, startDk: draft.startDk, status: 'active', cycles: [cyc], createdAt: new Date().toISOString() });
+    }
+    savePw(); draft = null; drawModal(); render();
+  }
+
+  /* ================= events ================= */
+  document.addEventListener('click', function (ev) {
+    var g = ev.target.closest('[data-go]'); if (g) { location.hash = '#/p/' + encodeURIComponent(g.getAttribute('data-go')); return; }
+    var a = ev.target.closest('[data-act]'); if (!a) return;
+    var act = a.getAttribute('data-act'), v = a.getAttribute('data-v'), id = a.getAttribute('data-id');
+    var pid = curPid(), d = pid ? pw(pid) : null;
+    function prob() { return d.problems.filter(function (x) { return x.id === id; })[0]; }
+    switch (act) {
+      case 'track': d.track = v; savePw(); render(); break;
+      case 'addProb': openAdd(pid); break;
+      case 'addGraft': openAdd(pid, v === 'lt' ? 'graft_lt' : 'graft_kt'); break;
+      case 'tpl': var t = E.TEMPLATES[v]; draft.tpl = v; draft.organ = t.organ; draft.name = t.name; draft.intv = t.intv; draft.ind = t.ind.slice(); draft.cp = t.cp; drawModal(); break;
+      case 'ind': var i = draft.ind.indexOf(v); if (i >= 0) draft.ind.splice(i, 1); else draft.ind.push(v); drawModal(); break;
+      case 'cp': draft.cp = +v; drawModal(); break;
+      case 'cancel': draft = null; drawModal(); break;
+      case 'saveProb': saveDraft(); break;
+      case 'decide': var pr = prob(), c = pr.cycles[pr.cycles.length - 1]; c.decision = c.decision === v ? null : v; c.decidedAt = new Date().toISOString(); savePw(); render(); break;
+      case 'newCycle': openAdd(pid, prob().tpl, id); break;
+      case 'resolve': var r = prob(); r.status = 'resolved'; r.resolvedDk = E.lastDay(findP(pid)); savePw(); render(); break;
+      case 'reopen': var o = prob(); o.status = 'active'; o.resolvedDk = null; savePw(); render(); break;
+      case 'delProb': if (window.confirm('Delete this problem and its history?')) { d.problems = d.problems.filter(function (x) { return x.id !== id; }); savePw(); render(); } break;
+      case 'addSit': var t2 = $('#sitT').value.trim(); if (!t2) return; d.situations.push({ id: uid('si'), dk: $('#sitDk').value || E.lastDay(findP(pid)), t: t2, at: new Date().toISOString() }); savePw(); render(); break;
+      case 'delSit': d.situations = d.situations.filter(function (x) { return x.id !== id; }); savePw(); render(); break;
+      case 'addWard': var t3 = $('#wardT').value.trim(); if (!t3) return; d.wardExtra.push({ id: uid('wd'), t: t3, ok: false }); savePw(); render(); break;
+      case 'toggleWard': d.wardExtra.forEach(function (x) { if (x.id === id) x.ok = !x.ok; }); savePw(); render(); break;
+      case 'delWard': d.wardExtra = d.wardExtra.filter(function (x) { return x.id !== id; }); savePw(); render(); break;
+    }
+  });
+  document.addEventListener('input', function (ev) {
+    var f = ev.target.getAttribute('data-f'); if (f && draft) { draft[f] = ev.target.value; }
+  });
+  document.addEventListener('change', function (ev) {
+    var el = ev.target, act = el.getAttribute('data-act'), pid = curPid();
+    if (el.getAttribute('data-set')) { var k = el.getAttribute('data-set'); var n = +el.value; if (!isNaN(n)) { S[k] = n; PWD.settings = PWD.settings || {}; PWD.settings[k] = n; savePw(); render(); } return; }
+    if (!pid) return; var d = pw(pid);
+    if (act === 'abc') { var dk = el.getAttribute('data-dk'); d.abcdef[dk] = d.abcdef[dk] || {}; d.abcdef[dk][el.getAttribute('data-k')] = el.checked; savePw(); render(); }
+    if (act === 'erasType') { d.eras = { type: el.value, status: (d.eras && d.eras.type === el.value && d.eras.status) || {} }; savePw(); render(); }
+    if (act === 'erasSt') { var ty = el.getAttribute('data-type'); if (!d.eras || d.eras.type !== ty) d.eras = { type: ty, status: {} }; d.eras.status[el.getAttribute('data-i')] = el.value; savePw(); }
+  });
+
+  function curPid() { var m = location.hash.match(/^#\/p\/(.+)$/); return m ? decodeURIComponent(m[1]) : null; }
+  function render() {
+    $('#src').textContent = SRC ? 'Data: ' + SRC + ' · ' + RB.patients.length + ' patients · v' + VERSION : 'v' + VERSION;
+    var pid = curPid();
+    $('#app').innerHTML = pid ? patientPage(pid) : dashboard();
+  }
+  window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+  window.addEventListener('storage', function (e) { if (e.key === RB_KEY && SRC.indexOf('this device') >= 0) readLocalRB(); });
+
+  function readFile(input, cb) { var f = input.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { try { cb(JSON.parse(r.result), f.name); } catch (e) { alertMsg('Could not read ' + f.name + ': ' + e.message); } input.value = ''; }; r.readAsText(f); }
+  function alertMsg(t) { $('#modal').innerHTML = '<div class="modal"><div><p>' + esc(t) + '</p><div class="row" style="justify-content:flex-end"><button data-act="cancel">OK</button></div></div></div>'; }
+  $('#fImport').addEventListener('change', function () { readFile(this, function (j, n) { if (!j || !Array.isArray(j.patients)) return alertMsg('This file is not a Rounding Board export.'); useRB(j, n); }); });
+  $('#fPw').addEventListener('change', function () { readFile(this, function (j) { if (!j || !j.patients) return alertMsg('This file is not a pathway export.'); Object.keys(j.patients).forEach(function (k) { PWD.patients[k] = j.patients[k]; }); if (j.settings) PWD.settings = j.settings; savePw(); location.reload(); }); });
+  $('#bExport').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(Object.assign({ app: 'sicu-pathway', exportedAt: new Date().toISOString() }, PWD), null, 1)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sicu-pathway-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+  });
+  $('#bReload').addEventListener('click', function () { if (!readLocalRB()) alertMsg('No Rounding Board data on this device. Open this page from the same site as the Rounding Board, or open an export file.'); });
+  $('#bDemo').addEventListener('click', function () { fetch('demo.json').then(function (r) { return r.json(); }).then(function (j) { useRB(j, 'Demo data (synthetic)'); }).catch(function () { alertMsg('demo.json not found next to this page.'); }); });
+
+  if (!readLocalRB()) render();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // Service Worker — Larry's SICU rounds
-const CACHE = 'sicu-rounds-v15-14-0';
+const CACHE = 'sicu-rounds-v15-14-1';
 const ASSETS = [
   './',
   './index.html',
@@ -27,7 +27,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  try { if (new URL(req.url).origin !== self.location.origin) return; } catch (e) { return; }
+  try { const u = new URL(req.url); if (u.origin !== self.location.origin) return; if (u.pathname.indexOf('/pathway/') >= 0) return; } catch (e) { return; }
   e.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

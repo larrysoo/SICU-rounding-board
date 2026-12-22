@@ -1,0 +1,25 @@
+// node pathway.test.mjs  — engine checks on synthetic data
+import fs from 'fs'; import vm from 'vm'; import assert from 'assert';
+const here = new URL('.', import.meta.url).pathname;
+const ctx = {}; vm.createContext(ctx); vm.runInContext(fs.readFileSync(here + '../pathway/engine.js', 'utf8'), ctx);
+const E = ctx.PW, S = E.DEFAULT_SETTINGS;
+const mk = (days) => ({ id: 't1', bed: 'T', weight_kg: 70, days });
+const day = (o) => ({ neuro: { monitor: { rass: o.rass ?? 0 }, infusions: [] }, hemo: { monitor: {}, vasoactives: o.ne ? [{ drug: 'Norepinephrine', active: true, dose: o.ne }] : [], mcs: [] },
+  resp: { monitor: { support_type: o.mv ? 'MV' : 'NC', mv_mode: o.mode || 'AC-VC', fio2: o.fio2 ?? 40, peep: o.peep ?? 5 } }, renal: { monitor: { uo_ml: o.uo ?? 1000, intake_ml: 1000 }, dialysis: o.rrt || null, drainages: [] } });
+let p = mk({ '2026-01-01': day({ mv: 1, ne: 0.3, rass: -4, rrt: 'CRRT', uo: 200 }), '2026-01-02': day({ mv: 1, ne: 0.08, rass: -1, rrt: 'CRRT', uo: 700 }) });
+let L = Object.fromEntries(E.supportLanes(p, [], S).map(l => [l.id, l]));
+assert.equal(L.vaso.stage, 'Weaning / trial');            // NE falling, no blocker
+assert.equal(L.mv.blockers.length, 0);                      // RASS -1, NE 0.08 ≤ 0.1, FiO2 40, PEEP 5
+assert.ok(L.rrt.blockers[0].startsWith('UO'));              // UO 200 day before, 700 today < 1000 → wait
+p = mk({ '2026-01-01': day({ mv: 1, ne: 0.15, rass: -3, uo: 500, rrt: 'CRRT' }), '2026-01-02': day({ mv: 1, ne: 0.15, rass: -3, uo: 500, rrt: 'CRRT' }) });
+L = Object.fromEntries(E.supportLanes(p, [], S).map(l => [l.id, l]));
+assert.ok(L.mv.blockers.some(b => b.startsWith('RASS')));   // RASS -3 < -2
+assert.ok(L.mv.blockers.some(b => /low dose/.test(b)));     // NE 0.15 > 0.1
+assert.ok(L.rrt.blockers.some(b => b.startsWith('UO')));    // UO criteria not met
+p = mk({ '2026-01-01': day({ mv: 1, ne: 0.2 }), '2026-01-02': day({}), '2026-01-03': day({}) });
+L = Object.fromEntries(E.supportLanes(p, [], S).map(l => [l.id, l]));
+assert.equal(L.vaso.stage, 'Liberated'); assert.equal(L.mv.stage, 'Observation');
+assert.ok(E.changes(p, '2026-01-02', []).some(c => c.t === 'Vasopressor off'));
+assert.equal(E.guessEras({ surgeries: [{ proc: 'Living donor liver transplant' }] }), 'lt');
+assert.equal(E.guessEras({ surgeries: [{ proc: "Hartmann's procedure" }] }), 'colorectal');
+console.log('pathway engine: all checks passed');
