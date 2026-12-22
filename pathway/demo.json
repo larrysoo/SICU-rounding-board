@@ -1,0 +1,3413 @@
+{
+ "version": "v15.14.0",
+ "patients": [
+  {
+   "id": "p_tskdauf",
+   "bed": "ICU-1",
+   "name": "Demo patient 1",
+   "mrn": "",
+   "age": 64,
+   "sex": "M",
+   "weight_kg": 72,
+   "admitDx": "Septic shock, intra-abdominal",
+   "pmh": "DM2, CKD-3, HTN",
+   "spec": "general",
+   "bg_target_lo": 140,
+   "bg_target_hi": 200,
+   "los": 4,
+   "days": {
+    "2026-12-19": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 1,
+       "gcs_v": 1,
+       "gcs_v_t": true,
+       "gcs_m": 4,
+       "rass": -3,
+       "cam": 0,
+       "pupil_R_size": 3,
+       "pupil_R_react": "Brisk",
+       "pupil_L_size": 3,
+       "pupil_L_react": "Brisk",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 68,
+       "hr": 118,
+       "cvp": 14,
+       "lac": 5.8,
+       "ci_method": "FloTrac",
+       "ci": 2.1,
+       "svri": 2650
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [
+       {
+        "id": "va_ptg9ute",
+        "drug": "Norepinephrine (Levophed)",
+        "dose": 0.28,
+        "unit": "μg/kg/min",
+        "det": ""
+       }
+      ],
+      "mcs": [],
+      "snapshots": [
+       {
+        "id": "s_i9268i1",
+        "time": "06:00",
+        "values": {
+         "map": 60,
+         "hr": 122,
+         "cvp": 14,
+         "lac": 5.8,
+         "scvo2": 62,
+         "vo2": 205
+        }
+       },
+       {
+        "id": "s_b3eqq0e",
+        "time": "14:00",
+        "values": {
+         "map": 66,
+         "hr": 118
+        }
+       },
+       {
+        "id": "s_pjl2voj",
+        "time": "22:00",
+        "values": {
+         "map": 70,
+         "hr": 114
+        }
+       }
+      ],
+      "crt": "abnormal"
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 96,
+       "peep": 10,
+       "fio2": 60,
+       "tv": 6.5,
+       "rr": 22,
+       "p_insp": 28,
+       "support_type": "MV",
+       "mv_mode": "AC-VC"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_0m1wehh",
+        "time": "06:00",
+        "sample": "arterial",
+        "fio2": 60,
+        "ph": 7.18,
+        "pco2": 32,
+        "po2": 78,
+        "hco3": 12,
+        "be": -14,
+        "lac": 5.8,
+        "na": 138,
+        "k": 5.4,
+        "cl": 108,
+        "ica": 1.05,
+        "glu": 165,
+        "hb": 9.8
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 340,
+       "intake_ml": 4200,
+       "weight_kg": 78,
+       "baseline_weight_kg": 72,
+       "cr": 4.1,
+       "baseline_cr": 1.6
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": "CRRT",
+      "drainages": [
+       {
+        "id": "dr_djp5h6n",
+        "name": "JP drain",
+        "site": "Pelvis",
+        "char": "Serosanguineous",
+        "active": true,
+        "det": "",
+        "snapshots": [
+         {
+          "id": "drs_73uvydm",
+          "time": "06:00",
+          "output_ml": 90,
+          "note": ""
+         },
+         {
+          "id": "drs_fvalpce",
+          "time": "14:00",
+          "output_ml": 60,
+          "note": ""
+         },
+         {
+          "id": "drs_ohmzwfz",
+          "time": "22:00",
+          "output_ml": 30,
+          "note": ""
+         }
+        ]
+       },
+       {
+        "id": "dr_eq9tnnv",
+        "name": "NG tube",
+        "site": "",
+        "char": "Bilious",
+        "active": true,
+        "det": "",
+        "snapshots": [
+         {
+          "id": "drs_mlrpl8u",
+          "time": "06:00",
+          "output_ml": 200,
+          "note": ""
+         },
+         {
+          "id": "drs_ckuguo6",
+          "time": "14:00",
+          "output_ml": 150,
+          "note": ""
+         },
+         {
+          "id": "drs_msct7j3",
+          "time": "22:00",
+          "output_ml": 100,
+          "note": ""
+         }
+        ]
+       }
+      ],
+      "uf": {
+       "snapshots": [
+        {
+         "id": "ufs_od8ib3c",
+         "time": "06:00",
+         "net_uf_ml": 220,
+         "blood_flow": 150,
+         "dialysate": 2000,
+         "note": ""
+        },
+        {
+         "id": "ufs_0xt8qkg",
+         "time": "14:00",
+         "net_uf_ml": 200,
+         "blood_flow": 150,
+         "dialysate": 2000,
+         "note": ""
+        },
+        {
+         "id": "ufs_m9286db",
+         "time": "22:00",
+         "net_uf_ml": 180,
+         "blood_flow": 150,
+         "dialysate": 2000,
+         "note": "MAP stable"
+        }
+       ]
+      },
+      "snapshots": [
+       {
+        "id": "rs_88eh7la",
+        "time": "06:00",
+        "values": {
+         "intake_ml": 4200,
+         "uo_ml": 340,
+         "weight_kg": 78,
+         "cr": 4.1,
+         "diuretic": ""
+        }
+       }
+      ]
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": false,
+        "redintake": true,
+        "severe": true
+       },
+       "status": 2,
+       "disease": 3,
+       "age70": false
+      },
+      "rq": 0.78,
+      "target_kcal": 1800,
+      "target_protein": 108,
+      "feedings": [],
+      "gi": {
+       "ileus": true
+      },
+      "glucose": {
+       "snapshots": [
+        {
+         "id": "bg_xt83iy6",
+         "time": "06:00",
+         "bg": 232,
+         "note": "pre-feed"
+        },
+        {
+         "id": "bg_106jc94",
+         "time": "12:00",
+         "bg": 245,
+         "note": ""
+        },
+        {
+         "id": "bg_s1e83kk",
+         "time": "18:00",
+         "bg": 210,
+         "note": ""
+        }
+       ]
+      },
+      "bowel": {
+       "snapshots": []
+      },
+      "insulin": {
+       "mode": "infusion",
+       "scaleText": "",
+       "basal_name": "",
+       "basal_units": null,
+       "basal_time": "",
+       "short_name": "",
+       "entries": [
+        {
+         "id": "ie_4tq9x7l",
+         "time": "06:00",
+         "kind": "rate",
+         "rate": 5,
+         "note": "titrating up"
+        },
+        {
+         "id": "ie_rk4jg66",
+         "time": "12:00",
+         "kind": "rate",
+         "rate": 6,
+         "note": ""
+        },
+        {
+         "id": "ie_2hbqram",
+         "time": "18:00",
+         "kind": "rate",
+         "rate": 4,
+         "note": ""
+        }
+       ]
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 138,
+       "k": 5.4,
+       "ip": 5.8,
+       "mg": 1.5,
+       "ica": 1.16,
+       "cl": 103
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 9.8,
+       "plt": 185,
+       "inr": 1.2,
+       "bili": 2.8
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": [
+       {
+        "id": "tx_ni3po6v",
+        "time": "01:30",
+        "product": "PRBC",
+        "units": 10,
+        "note": "MTP activated"
+       },
+       {
+        "id": "tx_3q7bkjk",
+        "time": "02:00",
+        "product": "FFP",
+        "units": 6,
+        "note": ""
+       },
+       {
+        "id": "tx_pc2stff",
+        "time": "02:30",
+        "product": "Plt",
+        "units": 2,
+        "note": ""
+       }
+      ]
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 38.7,
+       "wbc": 22.4,
+       "crp": 186,
+       "pct": 8.4
+      },
+      "support": [],
+      "plan": [
+       {
+        "id": "pl_qzhbqsp",
+        "text": "Continue Meropenem (E. coli ESBL)",
+        "done": false
+       }
+      ],
+      "snapshots": [
+       {
+        "id": "s_iycipe2",
+        "time": "06:00",
+        "values": {
+         "tmax": 39.2,
+         "wbc": 22.4,
+         "crp": 186,
+         "pct": 8.4
+        }
+       },
+       {
+        "id": "s_crfjnv9",
+        "time": "14:00",
+        "values": {
+         "tmax": 38.7
+        }
+       },
+       {
+        "id": "s_eepd5fl",
+        "time": "22:00",
+        "values": {
+         "tmax": 38.1
+        }
+       }
+      ]
+     }
+    },
+    "2026-12-20": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 1,
+       "gcs_v": 1,
+       "gcs_v_t": true,
+       "gcs_m": 4,
+       "rass": -3,
+       "cam": 0,
+       "pupil_R_size": 3,
+       "pupil_R_react": "Brisk",
+       "pupil_L_size": 3,
+       "pupil_L_react": "Brisk",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 68,
+       "hr": 118,
+       "cvp": 14,
+       "lac": 3.6,
+       "ci_method": "FloTrac",
+       "ci": 2.6,
+       "svri": 2280
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [
+       {
+        "id": "va_a2dyz6n",
+        "drug": "Norepinephrine (Levophed)",
+        "dose": 0.14,
+        "unit": "μg/kg/min",
+        "det": ""
+       }
+      ],
+      "mcs": [],
+      "snapshots": [
+       {
+        "id": "s_68x69ep",
+        "time": "06:00",
+        "values": {
+         "map": 70,
+         "hr": 100,
+         "cvp": 11,
+         "lac": 3.6,
+         "scvo2": 68,
+         "vo2": 230
+        }
+       },
+       {
+        "id": "s_ruhr3wr",
+        "time": "14:00",
+        "values": {
+         "map": 74,
+         "hr": 95
+        }
+       },
+       {
+        "id": "s_elopbk9",
+        "time": "22:00",
+        "values": {
+         "map": 78,
+         "hr": 92
+        }
+       }
+      ],
+      "crt": "abnormal"
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 96,
+       "peep": 8,
+       "fio2": 50,
+       "tv": 6.5,
+       "rr": 22,
+       "p_insp": 24,
+       "support_type": "MV",
+       "mv_mode": "AC-VC"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_oil5gtf",
+        "time": "07:30",
+        "sample": "arterial",
+        "fio2": 50,
+        "ph": 7.3,
+        "pco2": 32,
+        "po2": 92,
+        "hco3": 15,
+        "be": -9,
+        "lac": 2.4,
+        "na": 139,
+        "k": 4.6,
+        "cl": 106,
+        "ica": 1.14,
+        "glu": 130,
+        "hb": 9.5
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 900,
+       "intake_ml": 2800,
+       "weight_kg": 75,
+       "baseline_weight_kg": 72,
+       "cr": 3.5,
+       "baseline_cr": 1.6
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": "CRRT",
+      "drainages": [
+       {
+        "id": "dr_g2xo0hz",
+        "name": "JP drain",
+        "site": "Pelvis",
+        "char": "Serosanguineous",
+        "active": true,
+        "det": "",
+        "snapshots": [
+         {
+          "id": "drs_2hcv8xf",
+          "time": "08:00",
+          "output_ml": 70,
+          "note": ""
+         },
+         {
+          "id": "drs_c1q00ye",
+          "time": "20:00",
+          "output_ml": 50,
+          "note": ""
+         }
+        ]
+       },
+       {
+        "id": "dr_vg0lf78",
+        "name": "NG tube",
+        "site": "",
+        "char": "Bilious",
+        "active": true,
+        "det": "",
+        "snapshots": [
+         {
+          "id": "drs_t86vo76",
+          "time": "08:00",
+          "output_ml": 180,
+          "note": ""
+         },
+         {
+          "id": "drs_lcep3ym",
+          "time": "20:00",
+          "output_ml": 120,
+          "note": ""
+         }
+        ]
+       }
+      ],
+      "uf": {
+       "snapshots": [
+        {
+         "id": "ufs_xqk6mry",
+         "time": "08:00",
+         "net_uf_ml": 150,
+         "blood_flow": 120,
+         "dialysate": 1500,
+         "note": ""
+        },
+        {
+         "id": "ufs_alr2ia4",
+         "time": "20:00",
+         "net_uf_ml": 120,
+         "blood_flow": 120,
+         "dialysate": 1500,
+         "note": "weaning UF rate"
+        }
+       ]
+      },
+      "snapshots": [
+       {
+        "id": "rs_ud48j7h",
+        "time": "06:00",
+        "values": {
+         "intake_ml": 2800,
+         "uo_ml": 900,
+         "weight_kg": 75,
+         "cr": 3.5,
+         "diuretic": ""
+        }
+       }
+      ]
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": false,
+        "redintake": true,
+        "severe": true
+       },
+       "status": 2,
+       "disease": 3,
+       "age70": false
+      },
+      "rq": 0.78,
+      "target_kcal": 1800,
+      "target_protein": 108,
+      "feedings": [
+       {
+        "id": "fd_muhp5dg",
+        "route": "NG",
+        "formula": "Nutrison Energy",
+        "rate": 20,
+        "kcal": 480,
+        "protein": 20,
+        "active": true,
+        "note": "Trophic feeding"
+       }
+      ],
+      "gi": {
+       "grv": true
+      },
+      "glucose": {
+       "snapshots": [
+        {
+         "id": "bg_4ecsemk",
+         "time": "06:00",
+         "bg": 198,
+         "note": "pre-feed"
+        },
+        {
+         "id": "bg_yrntxra",
+         "time": "12:00",
+         "bg": 205,
+         "note": ""
+        },
+        {
+         "id": "bg_uv75wsn",
+         "time": "18:00",
+         "bg": 185,
+         "note": ""
+        }
+       ]
+      },
+      "bowel": {
+       "snapshots": [
+        {
+         "id": "bm_vp7iyr7",
+         "time": "08:00",
+         "bristol": 6,
+         "volume_ml": 300,
+         "note": "first BM post-op"
+        }
+       ]
+      },
+      "insulin": {
+       "mode": "infusion",
+       "scaleText": "",
+       "basal_name": "",
+       "basal_units": null,
+       "basal_time": "",
+       "short_name": "",
+       "entries": [
+        {
+         "id": "ie_g6h8wf9",
+         "time": "06:00",
+         "kind": "rate",
+         "rate": 3,
+         "note": ""
+        },
+        {
+         "id": "ie_c7l9rer",
+         "time": "12:00",
+         "kind": "rate",
+         "rate": 3,
+         "note": ""
+        },
+        {
+         "id": "ie_5sslt75",
+         "time": "18:00",
+         "kind": "rate",
+         "rate": 2,
+         "note": ""
+        }
+       ]
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 138,
+       "k": 4.4,
+       "ip": 5.8,
+       "mg": 1.5,
+       "ica": 1.16,
+       "cl": 103
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 9.8,
+       "plt": 185,
+       "inr": 1.2,
+       "bili": 3.5
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": [
+       {
+        "id": "tx_bzov15c",
+        "time": "10:00",
+        "product": "PRBC",
+        "units": 1,
+        "note": "Hb 7.1"
+       }
+      ]
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 38.7,
+       "wbc": 22.4,
+       "crp": 186,
+       "pct": 4.2
+      },
+      "support": [],
+      "plan": [
+       {
+        "id": "pl_djwdim7",
+        "text": "Continue Meropenem (E. coli ESBL)",
+        "done": false
+       }
+      ],
+      "snapshots": [
+       {
+        "id": "s_sf4rgeg",
+        "time": "06:00",
+        "values": {
+         "tmax": 38.7,
+         "wbc": 22.4,
+         "crp": 186,
+         "pct": 4.2
+        }
+       },
+       {
+        "id": "s_e87zdg5",
+        "time": "14:00",
+        "values": {
+         "tmax": 38.3
+        }
+       },
+       {
+        "id": "s_ow696pb",
+        "time": "22:00",
+        "values": {
+         "tmax": 37.9
+        }
+       }
+      ]
+     }
+    },
+    "2026-12-21": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 1,
+       "gcs_v": 1,
+       "gcs_v_t": true,
+       "gcs_m": 5,
+       "rass": -1,
+       "cam": 0,
+       "pupil_R_size": 3,
+       "pupil_R_react": "Brisk",
+       "pupil_L_size": 3,
+       "pupil_L_react": "Brisk",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 78,
+       "hr": 88,
+       "cvp": 8,
+       "lac": 1.8,
+       "ci_method": null,
+       "ci": null,
+       "svri": null
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [],
+      "mcs": [],
+      "snapshots": [
+       {
+        "id": "s_omppd71",
+        "time": "06:00",
+        "values": {
+         "map": 76,
+         "hr": 90,
+         "cvp": 8,
+         "lac": 1.8,
+         "scvo2": 72,
+         "vo2": 248
+        }
+       },
+       {
+        "id": "s_1h961wy",
+        "time": "14:00",
+        "values": {
+         "map": 80,
+         "hr": 87
+        }
+       },
+       {
+        "id": "s_aoidfox",
+        "time": "22:00",
+        "values": {
+         "map": 82,
+         "hr": 85
+        }
+       }
+      ],
+      "crt": "normal"
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 96,
+       "peep": 6,
+       "fio2": 40,
+       "tv": 6.5,
+       "rr": 18,
+       "p_insp": 20,
+       "support_type": "MV",
+       "mv_mode": "SIMV-VC"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_tmsmnmy",
+        "time": "08:00",
+        "sample": "arterial",
+        "fio2": 40,
+        "ph": 7.36,
+        "pco2": 36,
+        "po2": 98,
+        "hco3": 20,
+        "be": -4,
+        "lac": 1.8,
+        "na": 140,
+        "k": 4.4,
+        "cl": 104,
+        "ica": 1.17,
+        "glu": 120,
+        "hb": 9.4
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 1450,
+       "intake_ml": 1800,
+       "weight_kg": 73,
+       "baseline_weight_kg": 72,
+       "cr": 2.6,
+       "baseline_cr": 1.6
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": null,
+      "drainages": [
+       {
+        "id": "dr_2wyytk2",
+        "name": "JP drain",
+        "site": "Pelvis",
+        "char": "Serosanguineous",
+        "active": true,
+        "det": "",
+        "snapshots": [
+         {
+          "id": "drs_8vw3683",
+          "time": "08:00",
+          "output_ml": 35,
+          "note": ""
+         },
+         {
+          "id": "drs_hxmql7k",
+          "time": "20:00",
+          "output_ml": 25,
+          "note": ""
+         }
+        ]
+       },
+       {
+        "id": "dr_s6bjkgg",
+        "name": "NG tube",
+        "site": "",
+        "char": "Bilious",
+        "active": true,
+        "det": "",
+        "snapshots": [
+         {
+          "id": "drs_ibrffn5",
+          "time": "08:00",
+          "output_ml": 90,
+          "note": ""
+         },
+         {
+          "id": "drs_qf4dvci",
+          "time": "20:00",
+          "output_ml": 60,
+          "note": ""
+         }
+        ]
+       }
+      ],
+      "uf": {
+       "snapshots": []
+      },
+      "snapshots": [
+       {
+        "id": "rs_pr1shjr",
+        "time": "06:00",
+        "values": {
+         "intake_ml": 1800,
+         "uo_ml": 1450,
+         "weight_kg": 73,
+         "cr": 2.6,
+         "diuretic": "Furosemide 40mg IV"
+        }
+       }
+      ]
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": false,
+        "redintake": true,
+        "severe": true
+       },
+       "status": 2,
+       "disease": 3,
+       "age70": false
+      },
+      "rq": 0.84,
+      "target_kcal": 1800,
+      "target_protein": 108,
+      "feedings": [
+       {
+        "id": "fd_bcuzly2",
+        "route": "NG",
+        "formula": "Nutrison Energy",
+        "rate": 50,
+        "kcal": 1200,
+        "protein": 48,
+        "active": true,
+        "note": "Advancing"
+       }
+      ],
+      "gi": {},
+      "glucose": {
+       "snapshots": [
+        {
+         "id": "bg_2z7cf8l",
+         "time": "06:00",
+         "bg": 165,
+         "note": "pre-feed"
+        },
+        {
+         "id": "bg_ly764fg",
+         "time": "12:00",
+         "bg": 172,
+         "note": ""
+        },
+        {
+         "id": "bg_z8qv93r",
+         "time": "18:00",
+         "bg": 158,
+         "note": ""
+        }
+       ]
+      },
+      "bowel": {
+       "snapshots": [
+        {
+         "id": "bm_uymh8q1",
+         "time": "08:00",
+         "bristol": 5,
+         "volume_ml": 200,
+         "note": ""
+        }
+       ]
+      },
+      "insulin": {
+       "mode": "infusion",
+       "scaleText": "",
+       "basal_name": "",
+       "basal_units": null,
+       "basal_time": "",
+       "short_name": "",
+       "entries": [
+        {
+         "id": "ie_vk5iupn",
+         "time": "06:00",
+         "kind": "rate",
+         "rate": 2,
+         "note": ""
+        },
+        {
+         "id": "ie_mijmcc4",
+         "time": "12:00",
+         "kind": "rate",
+         "rate": 2,
+         "note": ""
+        },
+        {
+         "id": "ie_14at5wg",
+         "time": "18:00",
+         "kind": "rate",
+         "rate": 1.5,
+         "note": ""
+        }
+       ]
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 138,
+       "k": 4.4,
+       "ip": 3.2,
+       "mg": 1.9,
+       "ica": 1.16,
+       "cl": 103
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 9.8,
+       "plt": 185,
+       "inr": 1.2,
+       "bili": 2.4
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": []
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 37.6,
+       "wbc": 14.5,
+       "crp": 88,
+       "pct": 1.6
+      },
+      "support": [],
+      "plan": [
+       {
+        "id": "pl_dbyc99y",
+        "text": "Continue Meropenem (E. coli ESBL)",
+        "done": false
+       }
+      ],
+      "snapshots": [
+       {
+        "id": "s_3z9a8f1",
+        "time": "06:00",
+        "values": {
+         "tmax": 37.6,
+         "wbc": 14.5,
+         "crp": 88,
+         "pct": 1.6
+        }
+       },
+       {
+        "id": "s_zrlusvl",
+        "time": "14:00",
+        "values": {
+         "tmax": 37.2
+        }
+       },
+       {
+        "id": "s_urf5zrf",
+        "time": "22:00",
+        "values": {
+         "tmax": 36.9
+        }
+       }
+      ]
+     }
+    },
+    "2026-12-22": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 1,
+       "gcs_v": 1,
+       "gcs_v_t": true,
+       "gcs_m": 5,
+       "rass": -1,
+       "cam": 0,
+       "pupil_R_size": 3,
+       "pupil_R_react": "Brisk",
+       "pupil_L_size": 3,
+       "pupil_L_react": "Brisk",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 78,
+       "hr": 88,
+       "cvp": 8,
+       "lac": 1.3,
+       "ci_method": null,
+       "ci": null,
+       "svri": null
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [],
+      "mcs": [],
+      "snapshots": [
+       {
+        "id": "s_r3hcpg7",
+        "time": "06:00",
+        "values": {
+         "map": 80,
+         "hr": 86,
+         "cvp": 7,
+         "lac": 1.3,
+         "scvo2": 75,
+         "vo2": 255
+        }
+       },
+       {
+        "id": "s_022tga3",
+        "time": "14:00",
+        "values": {
+         "map": 83,
+         "hr": 84
+        }
+       },
+       {
+        "id": "s_j0envge",
+        "time": "22:00",
+        "values": {
+         "map": 85,
+         "hr": 82
+        }
+       }
+      ],
+      "crt": "normal"
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 96,
+       "peep": 5,
+       "fio2": 35,
+       "tv": 6.5,
+       "rr": 18,
+       "p_insp": 18,
+       "support_type": "MV",
+       "mv_mode": "PSV"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_gt3ytqr",
+        "time": "08:00",
+        "sample": "arterial",
+        "fio2": 35,
+        "ph": 7.4,
+        "pco2": 38,
+        "po2": 105,
+        "hco3": 23,
+        "be": -1,
+        "lac": 1.3,
+        "na": 140,
+        "k": 4.2,
+        "cl": 103,
+        "ica": 1.18,
+        "glu": 108,
+        "hb": 9.5
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 1800,
+       "intake_ml": 1500,
+       "weight_kg": 72.5,
+       "baseline_weight_kg": 72,
+       "cr": 2,
+       "baseline_cr": 1.6
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": null,
+      "drainages": [
+       {
+        "id": "dr_naz7j57",
+        "name": "JP drain",
+        "site": "Pelvis",
+        "char": "Serosanguineous",
+        "active": true,
+        "det": "",
+        "snapshots": [
+         {
+          "id": "drs_g1ou252",
+          "time": "08:00",
+          "output_ml": 40,
+          "note": ""
+         }
+        ]
+       },
+       {
+        "id": "dr_iolr8a6",
+        "name": "NG tube",
+        "site": "",
+        "char": "Bilious",
+        "active": true,
+        "det": "",
+        "snapshots": [
+         {
+          "id": "drs_jw7eley",
+          "time": "08:00",
+          "output_ml": 50,
+          "note": ""
+         }
+        ]
+       }
+      ],
+      "uf": {
+       "snapshots": []
+      },
+      "snapshots": [
+       {
+        "id": "rs_zkae4pr",
+        "time": "06:00",
+        "values": {
+         "intake_ml": 1500,
+         "uo_ml": 1800,
+         "weight_kg": 72.5,
+         "cr": 2,
+         "diuretic": "Furosemide gtt 5mg/h"
+        }
+       }
+      ]
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": false,
+        "redintake": true,
+        "severe": true
+       },
+       "status": 2,
+       "disease": 3,
+       "age70": false
+      },
+      "rq": 0.84,
+      "target_kcal": 1800,
+      "target_protein": 108,
+      "feedings": [
+       {
+        "id": "fd_xq8r473",
+        "route": "NG",
+        "formula": "Nutrison Protein Plus",
+        "rate": 75,
+        "kcal": 1800,
+        "protein": 90,
+        "active": true,
+        "note": "Near-target"
+       }
+      ],
+      "gi": {},
+      "glucose": {
+       "snapshots": [
+        {
+         "id": "bg_bopeazo",
+         "time": "06:00",
+         "bg": 148,
+         "note": "pre-feed"
+        },
+        {
+         "id": "bg_6lh8ts0",
+         "time": "12:00",
+         "bg": 150,
+         "note": ""
+        },
+        {
+         "id": "bg_j34tsrg",
+         "time": "18:00",
+         "bg": 142,
+         "note": ""
+        }
+       ]
+      },
+      "bowel": {
+       "snapshots": [
+        {
+         "id": "bm_073ryaj",
+         "time": "08:00",
+         "bristol": 4,
+         "volume_ml": 150,
+         "note": ""
+        }
+       ]
+      },
+      "insulin": {
+       "mode": "infusion",
+       "scaleText": "",
+       "basal_name": "",
+       "basal_units": null,
+       "basal_time": "",
+       "short_name": "",
+       "entries": [
+        {
+         "id": "ie_uuy0sen",
+         "time": "06:00",
+         "kind": "rate",
+         "rate": 1,
+         "note": ""
+        },
+        {
+         "id": "ie_sz30f3v",
+         "time": "12:00",
+         "kind": "rate",
+         "rate": 1,
+         "note": ""
+        },
+        {
+         "id": "ie_4p9h99y",
+         "time": "18:00",
+         "kind": "rate",
+         "rate": 0.5,
+         "note": ""
+        }
+       ]
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 138,
+       "k": 4.4,
+       "ip": 3.2,
+       "mg": 1.9,
+       "ica": 1.16,
+       "cl": 103
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 9.8,
+       "plt": 185,
+       "inr": 1.2,
+       "bili": 1.6
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": []
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 37.6,
+       "wbc": 14.5,
+       "crp": 88,
+       "pct": 0.6
+      },
+      "support": [],
+      "plan": [
+       {
+        "id": "pl_8cao4op",
+        "text": "Continue Meropenem (E. coli ESBL)",
+        "done": false
+       }
+      ],
+      "snapshots": [
+       {
+        "id": "s_zi0hp8d",
+        "time": "06:00",
+        "values": {
+         "tmax": 37.4,
+         "wbc": 14.5,
+         "crp": 88,
+         "pct": 0.6
+        }
+       },
+       {
+        "id": "s_37la8se",
+        "time": "14:00",
+        "values": {
+         "tmax": 36.9
+        }
+       },
+       {
+        "id": "s_sdvlc2e",
+        "time": "22:00",
+        "values": {
+         "tmax": 36.8
+        }
+       }
+      ]
+     }
+    }
+   },
+   "pastHx": {
+    "chronic": [
+     {
+      "text": "DM type 2",
+      "det": "HbA1c 8.4%"
+     },
+     {
+      "text": "CKD 3a",
+      "det": ""
+     },
+     {
+      "text": "HTN",
+      "det": ""
+     }
+    ],
+    "meds": [],
+    "allergy": [
+     {
+      "text": "NKDA",
+      "det": ""
+     }
+    ],
+    "family": [],
+    "social": [
+     {
+      "text": "Former smoker 40 PY",
+      "det": ""
+     }
+    ]
+   },
+   "surgeries": [
+    {
+     "date": "2026-12-19",
+     "proc": "Laparotomy + sigmoid colectomy + Hartmann's",
+     "note": "Perforated diverticulitis"
+    }
+   ],
+   "antibiotics": [
+    {
+     "id": "ab_6ehblj2",
+     "drug": "Meropenem",
+     "dose": "1 g q8h",
+     "mode": "targeted",
+     "startDate": "2026-12-19",
+     "stopDate": null,
+     "cxIds": [
+      "cx_a7ajo22",
+      "cx_r2002z4"
+     ],
+     "det": ""
+    }
+   ],
+   "cultures": [
+    {
+     "id": "cx_a7ajo22",
+     "date": "2026-12-19",
+     "specimen": "Blood",
+     "source": "Peripheral × 2",
+     "status": "positive",
+     "organism": "E. coli, ESBL",
+     "sensitivities": [
+      {
+       "drug": "Ceftriaxone",
+       "result": "R"
+      },
+      {
+       "drug": "Meropenem",
+       "result": "S"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "id": "cx_r2002z4",
+     "date": "2026-12-19",
+     "specimen": "Peritoneal fluid",
+     "source": "Intraop",
+     "status": "positive",
+     "organism": "E. coli + B. fragilis",
+     "sensitivities": [
+      {
+       "drug": "Meropenem",
+       "result": "S"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "p_1e6aj9x",
+   "bed": "ICU-2",
+   "name": "Demo patient 2",
+   "mrn": "",
+   "age": 71,
+   "sex": "F",
+   "weight_kg": 62,
+   "admitDx": "Severe CAP",
+   "pmh": "COPD, CHF",
+   "spec": "general",
+   "los": 4,
+   "days": {
+    "2026-12-19": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 4,
+       "gcs_v": 5,
+       "gcs_v_t": false,
+       "gcs_m": 6,
+       "rass": 0,
+       "cam": 0,
+       "pupil_R_size": 3,
+       "pupil_R_react": "Brisk",
+       "pupil_L_size": 3,
+       "pupil_L_react": "Brisk",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 82,
+       "hr": 96,
+       "cvp": 6,
+       "lac": 1.5
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [],
+      "mcs": []
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 93,
+       "peep": 5,
+       "fio2": 60,
+       "tv": 7,
+       "rr": 24,
+       "support_type": "NIPPV"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_a7bvrdn",
+        "time": "08:00",
+        "sample": "arterial",
+        "fio2": 60,
+        "ph": 7.48,
+        "pco2": 30,
+        "po2": 65,
+        "hco3": 22,
+        "be": -1,
+        "lac": 1.6,
+        "na": 137,
+        "k": 4,
+        "cl": 101,
+        "ica": 1.18,
+        "glu": 108,
+        "hb": 11.5
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 1500,
+       "intake_ml": 1800,
+       "weight_kg": 62,
+       "baseline_weight_kg": 63,
+       "cr": 0.9,
+       "baseline_cr": 0.9
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": null,
+      "drainages": [],
+      "uf": {
+       "snapshots": []
+      }
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": true,
+        "redintake": true,
+        "severe": true
+       },
+       "status": 1,
+       "disease": 2,
+       "age70": true
+      },
+      "rq": null,
+      "target_kcal": 1550,
+      "target_protein": 80.6,
+      "feedings": [],
+      "gi": {},
+      "glucose": {
+       "snapshots": []
+      },
+      "bowel": {
+       "snapshots": []
+      },
+      "insulin": {
+       "mode": null,
+       "scaleText": "",
+       "basal_name": "",
+       "basal_units": null,
+       "basal_time": "",
+       "short_name": "",
+       "entries": []
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 138,
+       "k": 4,
+       "ip": 3.5,
+       "mg": 2,
+       "ica": 1.19,
+       "cl": 102
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 11.7,
+       "plt": 240,
+       "inr": 1.1,
+       "bili": 0.7
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": []
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 38.4,
+       "wbc": 14.5,
+       "crp": 120,
+       "pct": 2.1
+      },
+      "support": [],
+      "plan": []
+     }
+    },
+    "2026-12-20": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 4,
+       "gcs_v": 5,
+       "gcs_v_t": false,
+       "gcs_m": 6,
+       "rass": 0,
+       "cam": 0,
+       "pupil_R_size": 3,
+       "pupil_R_react": "Brisk",
+       "pupil_L_size": 3,
+       "pupil_L_react": "Brisk",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 82,
+       "hr": 96,
+       "cvp": 6,
+       "lac": 1.5
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [],
+      "mcs": []
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 93,
+       "peep": 5,
+       "fio2": 40,
+       "tv": 7,
+       "rr": 24,
+       "support_type": "HFNC"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_46oq55j",
+        "time": "08:00",
+        "sample": "arterial",
+        "fio2": 40,
+        "ph": 7.46,
+        "pco2": 33,
+        "po2": 78,
+        "hco3": 23,
+        "be": 0,
+        "lac": 1.3,
+        "na": 138,
+        "k": 4.1,
+        "cl": 102,
+        "ica": 1.19,
+        "glu": 102,
+        "hb": 11.7
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 1500,
+       "intake_ml": 1800,
+       "weight_kg": 62,
+       "baseline_weight_kg": 63,
+       "cr": 0.9,
+       "baseline_cr": 0.9
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": null,
+      "drainages": [],
+      "uf": {
+       "snapshots": []
+      }
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": true,
+        "redintake": true,
+        "severe": true
+       },
+       "status": 1,
+       "disease": 2,
+       "age70": true
+      },
+      "rq": null,
+      "target_kcal": 1550,
+      "target_protein": 80.6,
+      "feedings": [
+       {
+        "id": "fd_76seosq",
+        "route": "PO",
+        "formula": "Soft diet + supplement",
+        "rate": null,
+        "kcal": 1200,
+        "protein": 55,
+        "active": true,
+        "note": ""
+       }
+      ],
+      "gi": {},
+      "glucose": {
+       "snapshots": []
+      },
+      "bowel": {
+       "snapshots": []
+      },
+      "insulin": {
+       "mode": null,
+       "scaleText": "",
+       "basal_name": "",
+       "basal_units": null,
+       "basal_time": "",
+       "short_name": "",
+       "entries": []
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 138,
+       "k": 4,
+       "ip": 3.5,
+       "mg": 2,
+       "ica": 1.19,
+       "cl": 102
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 11.7,
+       "plt": 240,
+       "inr": 1.1,
+       "bili": 0.7
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": []
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 38.4,
+       "wbc": 14.5,
+       "crp": 120,
+       "pct": 2.1
+      },
+      "support": [],
+      "plan": []
+     }
+    },
+    "2026-12-21": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 4,
+       "gcs_v": 5,
+       "gcs_v_t": false,
+       "gcs_m": 6,
+       "rass": 0,
+       "cam": 0,
+       "pupil_R_size": 3,
+       "pupil_R_react": "Brisk",
+       "pupil_L_size": 3,
+       "pupil_L_react": "Brisk",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 82,
+       "hr": 96,
+       "cvp": 6,
+       "lac": 1.5
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [],
+      "mcs": []
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 96,
+       "peep": 0,
+       "fio2": 30,
+       "tv": 7,
+       "rr": 18,
+       "support_type": "FM"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_d00a6o1",
+        "time": "09:00",
+        "sample": "arterial",
+        "fio2": 30,
+        "ph": 7.43,
+        "pco2": 36,
+        "po2": 88,
+        "hco3": 24,
+        "be": 0,
+        "lac": 1,
+        "na": 139,
+        "k": 4.2,
+        "cl": 102,
+        "ica": 1.19,
+        "glu": 96,
+        "hb": 12
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 1500,
+       "intake_ml": 1800,
+       "weight_kg": 62,
+       "baseline_weight_kg": 63,
+       "cr": 0.9,
+       "baseline_cr": 0.9
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": null,
+      "drainages": [],
+      "uf": {
+       "snapshots": []
+      }
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": true,
+        "redintake": true,
+        "severe": true
+       },
+       "status": 1,
+       "disease": 2,
+       "age70": true
+      },
+      "rq": null,
+      "target_kcal": 1550,
+      "target_protein": 80.6,
+      "feedings": [
+       {
+        "id": "fd_6clukbc",
+        "route": "PO",
+        "formula": "Soft diet + supplement",
+        "rate": null,
+        "kcal": 1200,
+        "protein": 55,
+        "active": true,
+        "note": ""
+       }
+      ],
+      "gi": {},
+      "glucose": {
+       "snapshots": []
+      },
+      "bowel": {
+       "snapshots": []
+      },
+      "insulin": {
+       "mode": null,
+       "scaleText": "",
+       "basal_name": "",
+       "basal_units": null,
+       "basal_time": "",
+       "short_name": "",
+       "entries": []
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 138,
+       "k": 4,
+       "ip": 3.5,
+       "mg": 2,
+       "ica": 1.19,
+       "cl": 102
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 11.7,
+       "plt": 240,
+       "inr": 1.1,
+       "bili": 0.7
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": []
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 37.2,
+       "wbc": 14.5,
+       "crp": 120,
+       "pct": 0.9
+      },
+      "support": [],
+      "plan": []
+     }
+    },
+    "2026-12-22": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 4,
+       "gcs_v": 5,
+       "gcs_v_t": false,
+       "gcs_m": 6,
+       "rass": 0,
+       "cam": 0,
+       "pupil_R_size": 3,
+       "pupil_R_react": "Brisk",
+       "pupil_L_size": 3,
+       "pupil_L_react": "Brisk",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 82,
+       "hr": 96,
+       "cvp": 6,
+       "lac": 1.5
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [],
+      "mcs": []
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 96,
+       "peep": 0,
+       "fio2": 21,
+       "tv": 7,
+       "rr": 18,
+       "support_type": "NC"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_tv81z78",
+        "time": "08:30",
+        "sample": "arterial",
+        "fio2": 21,
+        "ph": 7.41,
+        "pco2": 40,
+        "po2": 92,
+        "hco3": 25,
+        "be": 1,
+        "lac": 0.9,
+        "na": 139,
+        "k": 4.3,
+        "cl": 102,
+        "ica": 1.2,
+        "glu": 94,
+        "hb": 12.1
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 1500,
+       "intake_ml": 1800,
+       "weight_kg": 62,
+       "baseline_weight_kg": 63,
+       "cr": 0.9,
+       "baseline_cr": 0.9
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": null,
+      "drainages": [],
+      "uf": {
+       "snapshots": []
+      }
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": true,
+        "redintake": true,
+        "severe": true
+       },
+       "status": 1,
+       "disease": 2,
+       "age70": true
+      },
+      "rq": null,
+      "target_kcal": 1550,
+      "target_protein": 80.6,
+      "feedings": [
+       {
+        "id": "fd_zt225wl",
+        "route": "PO",
+        "formula": "Regular diet",
+        "rate": null,
+        "kcal": 1550,
+        "protein": 75,
+        "active": true,
+        "note": ""
+       }
+      ],
+      "gi": {},
+      "glucose": {
+       "snapshots": []
+      },
+      "bowel": {
+       "snapshots": []
+      },
+      "insulin": {
+       "mode": null,
+       "scaleText": "",
+       "basal_name": "",
+       "basal_units": null,
+       "basal_time": "",
+       "short_name": "",
+       "entries": []
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 138,
+       "k": 4,
+       "ip": 3.5,
+       "mg": 2,
+       "ica": 1.19,
+       "cl": 102
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 11.7,
+       "plt": 240,
+       "inr": 1.1,
+       "bili": 0.7
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": []
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 37.2,
+       "wbc": 14.5,
+       "crp": 120,
+       "pct": 0.9
+      },
+      "support": [],
+      "plan": []
+     }
+    }
+   },
+   "pastHx": {
+    "chronic": [
+     {
+      "text": "COPD GOLD 3",
+      "det": ""
+     }
+    ],
+    "meds": [],
+    "allergy": [
+     {
+      "text": "Sulfa",
+      "det": "rash"
+     }
+    ],
+    "family": [],
+    "social": []
+   },
+   "surgeries": [],
+   "antibiotics": [
+    {
+     "id": "ab_t3v0o7d",
+     "drug": "Ceftriaxone",
+     "dose": "2 g qd",
+     "mode": "targeted",
+     "startDate": "2026-12-19",
+     "stopDate": null,
+     "cxIds": [],
+     "det": ""
+    }
+   ],
+   "cultures": []
+  },
+  {
+   "id": "p_2ivkt03",
+   "bed": "ICU-3",
+   "name": "Demo patient 3",
+   "mrn": "",
+   "age": 48,
+   "sex": "M",
+   "weight_kg": 75,
+   "admitDx": "Cardiogenic shock — VA-ECMO",
+   "pmh": "Healthy",
+   "spec": "cvs",
+   "los": 4,
+   "days": {
+    "2026-12-19": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 1,
+       "gcs_v": 1,
+       "gcs_v_t": true,
+       "gcs_m": 2,
+       "rass": -4,
+       "cam": 0,
+       "pupil_R_size": 4,
+       "pupil_R_react": "Sluggish",
+       "pupil_L_size": 4,
+       "pupil_L_react": "Sluggish",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 62,
+       "hr": 125,
+       "cvp": 15,
+       "lac": 6.5,
+       "ci_method": "PiCCO",
+       "ci": 1.6,
+       "svri": 2950,
+       "gedi": 920,
+       "evlwi": 14
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [
+       {
+        "id": "va_u7qye1p",
+        "drug": "Norepinephrine (Levophed)",
+        "dose": 0.35,
+        "unit": "μg/kg/min",
+        "det": ""
+       },
+       {
+        "id": "va_vj4b0hj",
+        "drug": "Milrinone (Primacor)",
+        "dose": 0.375,
+        "unit": "μg/kg/min",
+        "det": ""
+       }
+      ],
+      "mcs": [
+       {
+        "id": "mcs_ksgy8gl",
+        "type": "VA-ECMO",
+        "subtype": "Peripheral (femoral-femoral)",
+        "startDate": "2026-12-19",
+        "params": {
+         "flow": 4.5,
+         "rpm": 4000,
+         "sweep": 5,
+         "fio2": 100
+        },
+        "det": ""
+       }
+      ],
+      "snapshots": [
+       {
+        "id": "s_v89qrdd",
+        "time": "06:00",
+        "values": {
+         "map": 55,
+         "hr": 128,
+         "cvp": 15,
+         "lac": 6.5,
+         "scvo2": 60,
+         "vo2": 200
+        }
+       },
+       {
+        "id": "s_klydo6c",
+        "time": "14:00",
+        "values": {
+         "map": 60,
+         "hr": 125
+        }
+       },
+       {
+        "id": "s_vgyut1q",
+        "time": "22:00",
+        "values": {
+         "map": 64,
+         "hr": 122
+        }
+       }
+      ],
+      "crt": "abnormal"
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 91,
+       "peep": 12,
+       "fio2": 100,
+       "tv": 6,
+       "rr": 14,
+       "p_insp": 32,
+       "support_type": "MV",
+       "mv_mode": "APRV"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_rxx5xxe",
+        "time": "02:00",
+        "sample": "arterial",
+        "fio2": 100,
+        "ph": 7.12,
+        "pco2": 55,
+        "po2": 72,
+        "hco3": 18,
+        "be": -12,
+        "lac": 6.5,
+        "na": 140,
+        "k": 3.4,
+        "cl": 104,
+        "ica": 1.05,
+        "glu": 188,
+        "hb": 10.2
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 800,
+       "intake_ml": 5500,
+       "weight_kg": 78,
+       "baseline_weight_kg": 75,
+       "cr": 1.4,
+       "baseline_cr": 0.9
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": null,
+      "drainages": [],
+      "uf": {
+       "snapshots": []
+      }
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": false,
+        "redintake": false,
+        "severe": true
+       },
+       "status": 0,
+       "disease": 3,
+       "age70": false
+      },
+      "rq": null,
+      "target_kcal": 1875,
+      "target_protein": 112.5,
+      "feedings": [],
+      "gi": {
+       "ileus": true
+      },
+      "glucose": {
+       "snapshots": [
+        {
+         "id": "bg_fkd0o96",
+         "time": "06:00",
+         "bg": 178,
+         "note": ""
+        },
+        {
+         "id": "bg_e0ct1n7",
+         "time": "12:00",
+         "bg": 195,
+         "note": "post-meal"
+        },
+        {
+         "id": "bg_an053pg",
+         "time": "21:00",
+         "bg": 160,
+         "note": ""
+        }
+       ]
+      },
+      "bowel": {
+       "snapshots": []
+      },
+      "insulin": {
+       "mode": "basalbolus",
+       "scaleText": "",
+       "basal_name": "Glargine",
+       "basal_units": 10,
+       "basal_time": "21:00",
+       "short_name": "Aspart",
+       "entries": [
+        {
+         "id": "ie_1vjkyk8",
+         "time": "08:00",
+         "kind": "bolus",
+         "units": 6,
+         "meal": "Breakfast",
+         "note": ""
+        },
+        {
+         "id": "ie_ev4g8q3",
+         "time": "12:00",
+         "kind": "bolus",
+         "units": 6,
+         "meal": "Lunch",
+         "note": ""
+        },
+        {
+         "id": "ie_e3fsxsi",
+         "time": "18:00",
+         "kind": "bolus",
+         "units": 6,
+         "meal": "Dinner",
+         "note": ""
+        }
+       ]
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 140,
+       "k": 3.4,
+       "ip": 2.2,
+       "mg": 1.4,
+       "ica": 1.1,
+       "cl": 104
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 10.2,
+       "plt": 140,
+       "inr": 1.4,
+       "bili": 1.5
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": [
+       {
+        "id": "tx_4ghx9pi",
+        "time": "06:00",
+        "product": "PRBC",
+        "units": 1,
+        "note": ""
+       }
+      ]
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 38.5,
+       "wbc": 18.5,
+       "crp": 95,
+       "pct": 0.4
+      },
+      "support": [],
+      "plan": []
+     }
+    },
+    "2026-12-20": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 1,
+       "gcs_v": 1,
+       "gcs_v_t": true,
+       "gcs_m": 2,
+       "rass": -4,
+       "cam": 0,
+       "pupil_R_size": 4,
+       "pupil_R_react": "Sluggish",
+       "pupil_L_size": 4,
+       "pupil_L_react": "Sluggish",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 72,
+       "hr": 95,
+       "cvp": 8,
+       "lac": 2.8,
+       "ci_method": "PiCCO",
+       "ci": 2.2,
+       "svri": 2400,
+       "gedi": 780,
+       "evlwi": 10
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [
+       {
+        "id": "va_dl65l4i",
+        "drug": "Norepinephrine (Levophed)",
+        "dose": 0.12,
+        "unit": "μg/kg/min",
+        "det": ""
+       },
+       {
+        "id": "va_y5r414q",
+        "drug": "Milrinone (Primacor)",
+        "dose": 0.375,
+        "unit": "μg/kg/min",
+        "det": ""
+       }
+      ],
+      "mcs": [
+       {
+        "id": "mcs_8z3c2fl",
+        "type": "VA-ECMO",
+        "subtype": "Peripheral (femoral-femoral)",
+        "startDate": "2026-12-19",
+        "params": {
+         "flow": 3.5,
+         "rpm": 3500,
+         "sweep": 3,
+         "fio2": 60
+        },
+        "det": ""
+       }
+      ],
+      "snapshots": [
+       {
+        "id": "s_wetlgu9",
+        "time": "06:00",
+        "values": {
+         "map": 66,
+         "hr": 98,
+         "cvp": 10,
+         "lac": 2.8,
+         "scvo2": 67,
+         "vo2": 228
+        }
+       },
+       {
+        "id": "s_9grns24",
+        "time": "14:00",
+        "values": {
+         "map": 70,
+         "hr": 95
+        }
+       },
+       {
+        "id": "s_lujwtoi",
+        "time": "22:00",
+        "values": {
+         "map": 74,
+         "hr": 92
+        }
+       }
+      ],
+      "crt": "normal"
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 91,
+       "peep": 10,
+       "fio2": 70,
+       "tv": 6,
+       "rr": 14,
+       "p_insp": 28,
+       "support_type": "MV",
+       "mv_mode": "PRVC"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_59ju37a",
+        "time": "07:00",
+        "sample": "arterial",
+        "fio2": 70,
+        "ph": 7.36,
+        "pco2": 40,
+        "po2": 148,
+        "hco3": 23,
+        "be": -2,
+        "lac": 2.8,
+        "na": 140,
+        "k": 4,
+        "cl": 104,
+        "ica": 1.15,
+        "glu": 135,
+        "hb": 10.1
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 1050,
+       "intake_ml": 5500,
+       "weight_kg": 77.7,
+       "baseline_weight_kg": 75,
+       "cr": 1.2999999999999998,
+       "baseline_cr": 0.9
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": null,
+      "drainages": [],
+      "uf": {
+       "snapshots": []
+      }
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": false,
+        "redintake": false,
+        "severe": true
+       },
+       "status": 0,
+       "disease": 3,
+       "age70": false
+      },
+      "rq": null,
+      "target_kcal": 1875,
+      "target_protein": 112.5,
+      "feedings": [
+       {
+        "id": "fd_keery7u",
+        "route": "PICC",
+        "formula": "TPN 3-in-1 (central)",
+        "rate": null,
+        "kcal": 1200,
+        "protein": 60,
+        "active": true,
+        "note": "PN due to ileus",
+        "pn_type": "TPN",
+        "pn_preset_id": "pnp_tpn_central",
+        "volume_ml": 1200
+       }
+      ],
+      "gi": {},
+      "glucose": {
+       "snapshots": [
+        {
+         "id": "bg_l5mnrk1",
+         "time": "06:00",
+         "bg": 165,
+         "note": ""
+        },
+        {
+         "id": "bg_asem1p3",
+         "time": "12:00",
+         "bg": 172,
+         "note": "post-meal"
+        },
+        {
+         "id": "bg_ldwbmtf",
+         "time": "21:00",
+         "bg": 150,
+         "note": ""
+        }
+       ]
+      },
+      "bowel": {
+       "snapshots": [
+        {
+         "id": "bm_dc0qg3b",
+         "time": "09:00",
+         "bristol": 4,
+         "volume_ml": 250,
+         "note": ""
+        }
+       ]
+      },
+      "insulin": {
+       "mode": "basalbolus",
+       "scaleText": "",
+       "basal_name": "Glargine",
+       "basal_units": 12,
+       "basal_time": "21:00",
+       "short_name": "Aspart",
+       "entries": [
+        {
+         "id": "ie_ahso5qd",
+         "time": "08:00",
+         "kind": "bolus",
+         "units": 6,
+         "meal": "Breakfast",
+         "note": ""
+        },
+        {
+         "id": "ie_8rfxvke",
+         "time": "12:00",
+         "kind": "bolus",
+         "units": 6,
+         "meal": "Lunch",
+         "note": ""
+        },
+        {
+         "id": "ie_225h333",
+         "time": "18:00",
+         "kind": "bolus",
+         "units": 4,
+         "meal": "Dinner",
+         "note": ""
+        }
+       ]
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 140,
+       "k": 4.2,
+       "ip": 2.2,
+       "mg": 1.4,
+       "ica": 1.1,
+       "cl": 104
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 10.2,
+       "plt": 140,
+       "inr": 1.4,
+       "bili": 1.4
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": []
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 37.4,
+       "wbc": 18.5,
+       "crp": 95,
+       "pct": 0.4
+      },
+      "support": [],
+      "plan": []
+     }
+    },
+    "2026-12-21": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 1,
+       "gcs_v": 1,
+       "gcs_v_t": true,
+       "gcs_m": 4,
+       "rass": -2,
+       "cam": 0,
+       "pupil_R_size": 4,
+       "pupil_R_react": "Sluggish",
+       "pupil_L_size": 4,
+       "pupil_L_react": "Sluggish",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 78,
+       "hr": 95,
+       "cvp": 8,
+       "lac": 1.8,
+       "ci_method": "PiCCO",
+       "ci": 2.8,
+       "svri": 2100,
+       "gedi": 700,
+       "evlwi": 7
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [],
+      "mcs": [
+       {
+        "id": "mcs_11no7rh",
+        "type": "VA-ECMO",
+        "subtype": "Peripheral (femoral-femoral)",
+        "startDate": "2026-12-19",
+        "params": {
+         "flow": 2.5,
+         "rpm": 3500,
+         "sweep": 3,
+         "fio2": 60
+        },
+        "det": ""
+       }
+      ],
+      "snapshots": [
+       {
+        "id": "s_ju36xmj",
+        "time": "06:00",
+        "values": {
+         "map": 74,
+         "hr": 96,
+         "cvp": 9,
+         "lac": 1.8,
+         "scvo2": 73,
+         "vo2": 250
+        }
+       },
+       {
+        "id": "s_kb8hb7u",
+        "time": "14:00",
+        "values": {
+         "map": 78,
+         "hr": 94
+        }
+       },
+       {
+        "id": "s_av1rgx8",
+        "time": "22:00",
+        "values": {
+         "map": 80,
+         "hr": 90
+        }
+       }
+      ],
+      "crt": "normal"
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 91,
+       "peep": 8,
+       "fio2": 50,
+       "tv": 6,
+       "rr": 14,
+       "p_insp": 24,
+       "support_type": "MV",
+       "mv_mode": "PRVC"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_53ds01l",
+        "time": "08:00",
+        "sample": "arterial",
+        "fio2": 50,
+        "ph": 7.4,
+        "pco2": 40,
+        "po2": 165,
+        "hco3": 24,
+        "be": 0,
+        "lac": 1.8,
+        "na": 141,
+        "k": 4.2,
+        "cl": 104,
+        "ica": 1.18,
+        "glu": 122,
+        "hb": 10.3
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 1300,
+       "intake_ml": 2500,
+       "weight_kg": 77.4,
+       "baseline_weight_kg": 75,
+       "cr": 1.2,
+       "baseline_cr": 0.9
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": null,
+      "drainages": [],
+      "uf": {
+       "snapshots": []
+      }
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": false,
+        "redintake": false,
+        "severe": true
+       },
+       "status": 0,
+       "disease": 3,
+       "age70": false
+      },
+      "rq": null,
+      "target_kcal": 1875,
+      "target_protein": 112.5,
+      "feedings": [
+       {
+        "id": "fd_abey3za",
+        "route": "NG",
+        "formula": "Nutrison Protein Plus",
+        "rate": 30,
+        "kcal": 720,
+        "protein": 36,
+        "active": true,
+        "note": "Trophic"
+       },
+       {
+        "id": "fd_8e6qlvb",
+        "route": "PICC",
+        "formula": "TPN 3-in-1 (central)",
+        "rate": null,
+        "kcal": 600,
+        "protein": 30,
+        "active": true,
+        "note": "Tapering",
+        "pn_type": "TPN",
+        "pn_preset_id": "pnp_tpn_central",
+        "volume_ml": 600
+       }
+      ],
+      "gi": {},
+      "glucose": {
+       "snapshots": [
+        {
+         "id": "bg_rvjgyzk",
+         "time": "06:00",
+         "bg": 150,
+         "note": ""
+        },
+        {
+         "id": "bg_mof6596",
+         "time": "12:00",
+         "bg": 158,
+         "note": "post-meal"
+        },
+        {
+         "id": "bg_sblkpoe",
+         "time": "21:00",
+         "bg": 140,
+         "note": ""
+        }
+       ]
+      },
+      "bowel": {
+       "snapshots": [
+        {
+         "id": "bm_o2kl29b",
+         "time": "09:00",
+         "bristol": 4,
+         "volume_ml": 200,
+         "note": ""
+        }
+       ]
+      },
+      "insulin": {
+       "mode": "basalbolus",
+       "scaleText": "",
+       "basal_name": "Glargine",
+       "basal_units": 12,
+       "basal_time": "21:00",
+       "short_name": "Aspart",
+       "entries": [
+        {
+         "id": "ie_xxfyxsi",
+         "time": "08:00",
+         "kind": "bolus",
+         "units": 4,
+         "meal": "Breakfast",
+         "note": ""
+        },
+        {
+         "id": "ie_3nbszpv",
+         "time": "12:00",
+         "kind": "bolus",
+         "units": 4,
+         "meal": "Lunch",
+         "note": ""
+        },
+        {
+         "id": "ie_j24omf4",
+         "time": "18:00",
+         "kind": "bolus",
+         "units": 4,
+         "meal": "Dinner",
+         "note": ""
+        }
+       ]
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 140,
+       "k": 4.2,
+       "ip": 3,
+       "mg": 1.8,
+       "ica": 1.1,
+       "cl": 104
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 10.2,
+       "plt": 140,
+       "inr": 1.4,
+       "bili": 1.2
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": []
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 37.4,
+       "wbc": 18.5,
+       "crp": 95,
+       "pct": 0.4
+      },
+      "support": [],
+      "plan": []
+     }
+    },
+    "2026-12-22": {
+     "events": {
+      "e24": [],
+      "e8": []
+     },
+     "neuro": {
+      "monitor": {
+       "gcs_e": 1,
+       "gcs_v": 1,
+       "gcs_v_t": true,
+       "gcs_m": 4,
+       "rass": -2,
+       "cam": 0,
+       "pupil_R_size": 4,
+       "pupil_R_react": "Sluggish",
+       "pupil_L_size": 4,
+       "pupil_L_react": "Sluggish",
+       "rapd": false
+      },
+      "support": [],
+      "plan": [],
+      "infusions": []
+     },
+     "hemo": {
+      "monitor": {
+       "map": 78,
+       "hr": 95,
+       "cvp": 8,
+       "lac": 1.4,
+       "ci_method": "PiCCO",
+       "ci": 3.2,
+       "svri": 2100,
+       "gedi": 700,
+       "evlwi": 5
+      },
+      "support": [],
+      "plan": [],
+      "vasoactives": [],
+      "mcs": [],
+      "snapshots": [
+       {
+        "id": "s_13lclp4",
+        "time": "06:00",
+        "values": {
+         "map": 76,
+         "hr": 94,
+         "cvp": 8,
+         "lac": 1.4,
+         "scvo2": 76,
+         "vo2": 258
+        }
+       },
+       {
+        "id": "s_2hjwxwk",
+        "time": "14:00",
+        "values": {
+         "map": 80,
+         "hr": 92
+        }
+       },
+       {
+        "id": "s_882henc",
+        "time": "22:00",
+        "values": {
+         "map": 82,
+         "hr": 90
+        }
+       }
+      ],
+      "crt": "normal"
+     },
+     "resp": {
+      "monitor": {
+       "spo2": 91,
+       "peep": 6,
+       "fio2": 40,
+       "tv": 6,
+       "rr": 14,
+       "p_insp": 20,
+       "support_type": "MV",
+       "mv_mode": "PRVC"
+      },
+      "support": [],
+      "plan": []
+     },
+     "abg": {
+      "panels": [
+       {
+        "id": "ab_ibcrwfj",
+        "time": "08:00",
+        "sample": "arterial",
+        "fio2": 40,
+        "ph": 7.42,
+        "pco2": 40,
+        "po2": 158,
+        "hco3": 25,
+        "be": 1,
+        "lac": 1.4,
+        "na": 141,
+        "k": 4.3,
+        "cl": 103,
+        "ica": 1.18,
+        "glu": 115,
+        "hb": 10.5
+       }
+      ]
+     },
+     "renal": {
+      "monitor": {
+       "uo_ml": 1550,
+       "intake_ml": 2500,
+       "weight_kg": 77.1,
+       "baseline_weight_kg": 75,
+       "cr": 1.0999999999999999,
+       "baseline_cr": 0.9
+      },
+      "support": [],
+      "plan": [],
+      "dialysis": null,
+      "drainages": [],
+      "uf": {
+       "snapshots": []
+      }
+     },
+     "nutr": {
+      "nrs": {
+       "init": {
+        "bmi": false,
+        "wtloss": false,
+        "redintake": false,
+        "severe": true
+       },
+       "status": 0,
+       "disease": 3,
+       "age70": false
+      },
+      "rq": null,
+      "target_kcal": 1875,
+      "target_protein": 112.5,
+      "feedings": [
+       {
+        "id": "fd_mkboi8y",
+        "route": "NG",
+        "formula": "Nutrison Protein Plus",
+        "rate": 30,
+        "kcal": 720,
+        "protein": 36,
+        "active": true,
+        "note": "Trophic"
+       },
+       {
+        "id": "fd_bxb5w9l",
+        "route": "PICC",
+        "formula": "TPN 3-in-1 (central)",
+        "rate": null,
+        "kcal": 600,
+        "protein": 30,
+        "active": true,
+        "note": "Tapering",
+        "pn_type": "TPN",
+        "pn_preset_id": "pnp_tpn_central",
+        "volume_ml": 600
+       }
+      ],
+      "gi": {},
+      "glucose": {
+       "snapshots": [
+        {
+         "id": "bg_y0w3w01",
+         "time": "06:00",
+         "bg": 142,
+         "note": ""
+        },
+        {
+         "id": "bg_g656xtw",
+         "time": "12:00",
+         "bg": 148,
+         "note": "post-meal"
+        },
+        {
+         "id": "bg_eaw7m72",
+         "time": "21:00",
+         "bg": 136,
+         "note": ""
+        }
+       ]
+      },
+      "bowel": {
+       "snapshots": [
+        {
+         "id": "bm_i3we6w7",
+         "time": "09:00",
+         "bristol": 5,
+         "volume_ml": 220,
+         "note": ""
+        }
+       ]
+      },
+      "insulin": {
+       "mode": "basalbolus",
+       "scaleText": "",
+       "basal_name": "Glargine",
+       "basal_units": 14,
+       "basal_time": "21:00",
+       "short_name": "Aspart",
+       "entries": [
+        {
+         "id": "ie_idphjyo",
+         "time": "08:00",
+         "kind": "bolus",
+         "units": 4,
+         "meal": "Breakfast",
+         "note": ""
+        },
+        {
+         "id": "ie_u5an1ni",
+         "time": "12:00",
+         "kind": "bolus",
+         "units": 4,
+         "meal": "Lunch",
+         "note": ""
+        },
+        {
+         "id": "ie_tap96v5",
+         "time": "18:00",
+         "kind": "bolus",
+         "units": 2,
+         "meal": "Dinner",
+         "note": ""
+        }
+       ]
+      },
+      "support": [],
+      "plan": []
+     },
+     "lyte": {
+      "monitor": {
+       "na": 140,
+       "k": 4.2,
+       "ip": 3,
+       "mg": 1.8,
+       "ica": 1.1,
+       "cl": 104
+      },
+      "support": [],
+      "plan": []
+     },
+     "heme": {
+      "monitor": {
+       "hb": 10.2,
+       "plt": 140,
+       "inr": 1.4,
+       "bili": 1
+      },
+      "support": [],
+      "plan": [],
+      "transfusions": []
+     },
+     "inf": {
+      "monitor": {
+       "tmax": 37.4,
+       "wbc": 18.5,
+       "crp": 95,
+       "pct": 0.4
+      },
+      "support": [],
+      "plan": []
+     },
+     "spec_check": {
+      "cvs_lactate": true,
+      "cvs_glucose": true,
+      "cvs_temp": true
+     }
+    }
+   },
+   "pastHx": {
+    "chronic": [],
+    "meds": [],
+    "allergy": [
+     {
+      "text": "NKDA",
+      "det": ""
+     }
+    ],
+    "family": [
+     {
+      "text": "Father SCD age 55",
+      "det": ""
+     }
+    ],
+    "social": [
+     {
+      "text": "Smoker 15 PY",
+      "det": ""
+     }
+    ]
+   },
+   "surgeries": [
+    {
+     "date": "2026-12-19",
+     "proc": "PCI + VA-ECMO cannulation",
+     "note": "LAD 100% occlusion"
+    }
+   ],
+   "antibiotics": [],
+   "cultures": []
+  }
+ ]
+}
