@@ -76,4 +76,16 @@ const s2 = t.soapNote(noAbg);
 eq('no ABG', s2.includes(' ABG    : none today'), true);
 eq('no surgery → plain #1', s2.includes('A:\n#1 Perforated diverticulitis\n'), true);
 
+console.log('SICU Pathway section (v15.15.0)');
+const pwl = [{ title: 'Infection [infection]', items: ['Meropenem (since 2026-10-27)', 'Checkpoint 2026-10-30: Responding'] }, { title: 'Liberation: MV — Ready to screen', items: ['SAT + SBT today'] }];
+const s3 = t.soapNote(base(), pwl);
+const nP = (s.match(/^#\d+ /gm) || []).length / 2;
+const A3 = s3.slice(s3.indexOf('\nA:\n'), s3.indexOf('\nP:\n')), P3 = s3.slice(s3.indexOf('\nP:\n'));
+eq('pathway A numbered after organ problems', A3.includes(' -- SICU Pathway --\n#' + (nP + 1) + ' Infection [infection]\n#' + (nP + 2) + ' Liberation: MV'), true);
+eq('pathway P items', P3.includes('#' + (nP + 1) + ' Infection [infection]\n   - Meropenem (since 2026-10-27)\n   - Checkpoint 2026-10-30: Responding\n'), true);
+eq('pathway: same numbers in A and P', (A3.match(/^#\d+ .*/gm) || []).join('|'), (P3.match(/^#\d+ .*/gm) || []).join('|'));
+eq('pathway A has no plan items', A3.includes('SAT + SBT'), false);
+eq('empty pathway list = unchanged note', t.soapNote(base(), []), s);
+eq('no pathway arg = unchanged note', t.soapNote(base()), s);
+
 done();

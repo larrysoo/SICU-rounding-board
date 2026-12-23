@@ -409,7 +409,7 @@ body {
 <div class="app-shell">
 <div class="app-bar">
   <span class="app-bar-title"><i class="ti ti-heartbeat"></i>Larry's SICU rounds</span>
-  <span class="app-bar-ver">v15.14.1 · offline-ready</span>
+  <span class="app-bar-ver">v15.15.0 · offline-ready</span>
 </div>
 <div class="icu-wrap">
 <div class="tb"><div><p class="tt">SICU rounding board</p><p style="font-size:12px;color:var(--color-text-secondary);margin:2px 0 0">v15.12.0 · PharmD review</p></div>
@@ -612,7 +612,7 @@ const VS_ORGAN_CATS={hemo:['vaso','ino','vd','antiarr'],neuro:['sed','anal','par
 const VS_CAT_LBL={vaso:'Vasopressor',ino:'Inotrope',vd:'Vasodilator',antiarr:'Antiarrhythmia',sed:'Sedation',anal:'Analgesia',para:'Paralytic'};
 const VS_CAT_ORD=['vaso','ino','vd','antiarr','sed','anal','para'];
 function vsPresetsForOrgan(organ){const cats=VS_ORGAN_CATS[organ]||[];return(S.vsPresets||[]).filter(p=>cats.indexOf(p.cat||'vaso')>=0)}
-S=ld();S.patients.forEach(mg);if(!Array.isArray(S.vsPresets))S.vsPresets=[];if(S.vsPresets.length===0)S.vsPresets=vsSeedDefaults();if(!Array.isArray(S.pnPresets))S.pnPresets=[];if(S.pnPresets.length===0)S.pnPresets=pnSeedDefaults();if(!Array.isArray(S.enPresets))S.enPresets=[];if(S.enPresets.length===0)S.enPresets=enSeedDefaults();if(!Array.isArray(S.abxPresets))S.abxPresets=[];if(S.abxPresets.length===0)S.abxPresets=abxSeedDefaults();if(!Array.isArray(S.specs))S.specs=[];function cP(){return S.patients.find(p=>p.id===S.currentId)}
+S=ld();S.patients.forEach(mg);pwLoadEngine();if(!Array.isArray(S.vsPresets))S.vsPresets=[];if(S.vsPresets.length===0)S.vsPresets=vsSeedDefaults();if(!Array.isArray(S.pnPresets))S.pnPresets=[];if(S.pnPresets.length===0)S.pnPresets=pnSeedDefaults();if(!Array.isArray(S.enPresets))S.enPresets=[];if(S.enPresets.length===0)S.enPresets=enSeedDefaults();if(!Array.isArray(S.abxPresets))S.abxPresets=[];if(S.abxPresets.length===0)S.abxPresets=abxSeedDefaults();if(!Array.isArray(S.specs))S.specs=[];function cP(){return S.patients.find(p=>p.id===S.currentId)}
 
 function latestABG(p,d){const dy=p.days[d];if(!dy||!dy.abg||!dy.abg.panels||!dy.abg.panels.length)return null;return dy.abg.panels.slice().sort((a,b)=>(b.time||'').localeCompare(a.time||''))[0]}
 function VIS(dy,pt){if(!dy||!dy.hemo||!dy.hemo.vasoactives)return{t:0,p:[]};let t=0;const ps=[];dy.hemo.vasoactives.forEach(v=>{if(v.active===false)return;const c=VC[v.drug];if(!c||c.vm==null)return;const d=pt?vsLatestDose(pt,v):(v.dose==null?null:+v.dose);if(d==null)return;const ct=+(c.vm*d).toFixed(2);t+=ct;ps.push({d:v.drug,ds:d,m:c.vm,c:ct})});return{t:+t.toFixed(1),p:ps}}
@@ -1653,7 +1653,7 @@ function soapProblems(r){
   add('Hematology',r.cbc,['heme'],!!x.txf);
   return P;
 }
-function soapNote(r){
+function soapNote(r,pw){
   const p_=r.patient, x=r.soap, W=60;
   const ln=(c)=>c.repeat(W)+'\n';
   const evL=(arr)=>arr.length?arr.map(e=>'  - '+(e.time?e.time+' ':'')+e.text).join('\n')+'\n':'  - none\n';
@@ -1690,21 +1690,38 @@ function soapNote(r){
   /* v15.11.1 — A and P are separate sections; P items carry the same #n as the A problem */
   const probs=[{title:(p_.admitDx||'Admission diagnosis')+(x.surg.length?', s/p '+x.surg.map(sg=>sg.proc+' POD '+sg.pod).join('; '):''),
                 a:r.statusBadges.join(', '),p:[]}].concat(soapProblems(r));
+  /* v15.15.0 — optional SICU Pathway section (pathway/ app): goals, liberation stages, ABCDEF, ERAS, disposition.
+     Same #n continues after the organ problems; P items come from PW.planItems (pathway/engine.js). */
+  const pwL=Array.isArray(pw)?pw:[], n0=probs.length;
   s+='\nA:\n';
   probs.forEach((pr,i)=>{
     s+='#'+(i+1)+' '+pr.title+'\n';
     if(pr.a)s+='   '+pr.a+'\n';
   });
+  if(pwL.length){s+=' -- SICU Pathway --\n';pwL.forEach((x,i)=>{s+='#'+(n0+i+1)+' '+x.title+'\n'});}
   s+='\nP:\n';
   probs.forEach((pr,i)=>{
     s+='#'+(i+1)+' '+pr.title+'\n';
     s+=pr.p.length?pr.p.map(t=>'   - '+t).join('\n')+'\n':'   - —\n';
   });
+  if(pwL.length){s+=' -- SICU Pathway --\n';pwL.forEach((x,i)=>{s+='#'+(n0+i+1)+' '+x.title+'\n';s+=(x.items||[]).length?x.items.map(t=>'   - '+t).join('\n')+'\n':'   - —\n'});}
   s+=ln('-');
   s+='Attending: ____________   Fellow: ____________\n';
   return s;
 }
-function txtDaySOAP(p,t){const r=txtDayRecord(p,t);return r?soapNote(r):''}
+/* v15.15.0 — SICU Pathway plan for the SOAP P. Reads the pathway app's own localStorage (read only) and its engine,
+   loaded from pathway/engine.js (same origin). Missing engine or no data → empty list, SOAP unchanged. */
+function pwSoapPlan(p,t){
+  try{
+    const PW=window.PW;if(!PW||!PW.planItems)return [];
+    const ds=Object.keys(p.days||{}).sort();if(t!==ds[ds.length-1])return [];  /* pathway plan is for the latest day only */
+    const raw=localStorage.getItem('sicu_pathway_v1');const st=raw?JSON.parse(raw):{};
+    const set=Object.assign({},PW.DEFAULT_SETTINGS,st.settings||{});set.obsDays=Object.assign({},PW.DEFAULT_SETTINGS.obsDays,(st.settings||{}).obsDays||{});
+    return PW.planItems(p,S.vsPresets||[],set,(st.patients||{})[p.id]||{})||[];
+  }catch(e){return []}
+}
+function pwLoadEngine(){try{if(window.PW||document.getElementById('pw-engine'))return;const sc=document.createElement('script');sc.id='pw-engine';sc.src='pathway/engine.js';sc.async=true;sc.onerror=()=>sc.remove();document.head.appendChild(sc)}catch(e){}}
+function txtDaySOAP(p,t){const r=txtDayRecord(p,t);return r?soapNote(r,pwSoapPlan(p,t)):''}
 
 /* -------- Mode: ASCII table (categorical timeline across days) -------- */
 function txtRangeASCII(p,days,title,subtitle){
@@ -1871,7 +1888,7 @@ function oTxtExport(){
   buildModal();
 }
 
-function expJSON(){const data={version:"v15.14.0",exportedAt:new Date().toISOString(),vsPresets:S.vsPresets||[],pnPresets:S.pnPresets||[],enPresets:S.enPresets||[],abxPresets:S.abxPresets||[],specs:S.specs||[],patients:S.patients};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sicu_rounds_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url)}
+function expJSON(){const data={version:"v15.15.0",exportedAt:new Date().toISOString(),vsPresets:S.vsPresets||[],pnPresets:S.pnPresets||[],enPresets:S.enPresets||[],abxPresets:S.abxPresets||[],specs:S.specs||[],patients:S.patients};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sicu_rounds_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url)}
 /* v15.13.0 — Import: merge a preset library and return an old-id → local-id map. Preset ids are random per device (seed defaults use ud()), so an imported infusion's presetId must be remapped to the matching local preset, otherwise its dilution / dose is lost or resolves to a different preset. */
 function presetMerge(local,incoming,same,pfx,fix){const out=(local||[]).slice();const map={};(incoming||[]).forEach(ps=>{if(!ps)return;const byId=ps.id?out.find(x=>x.id===ps.id):null;if(byId&&same(byId,ps))return;const dup=out.find(x=>same(x,ps));if(dup){if(ps.id)map[ps.id]=dup.id;return}const nid=(!ps.id||byId)?ud(pfx):ps.id;if(ps.id&&nid!==ps.id)map[ps.id]=nid;out.push(fix?fix({...ps,id:nid}):{...ps,id:nid})});return{list:out,map,added:out.length-(local||[]).length}}
 function vsSame(a,b){return (a.drug||'').toLowerCase()===(b.drug||'').toLowerCase()&&+a.amt===+b.amt&&a.amtu===b.amtu&&+a.vol===+b.vol&&a.out===b.out}
