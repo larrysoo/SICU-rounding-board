@@ -76,7 +76,7 @@ const s2 = t.soapNote(noAbg);
 eq('no ABG', s2.includes(' ABG    : none today'), true);
 eq('no surgery → plain #1', s2.includes('A:\n#1 Perforated diverticulitis\n'), true);
 
-console.log('SICU Pathway section (v15.15.0)');
+console.log('SICU Pathway section (v15.16.0)');
 const pwl = [{ title: 'Infection [infection]', items: ['Meropenem (since 2026-10-27)', 'Checkpoint 2026-10-30: Responding'] }, { title: 'Liberation: MV — Ready to screen', items: ['SAT + SBT today'] }];
 const s3 = t.soapNote(base(), pwl);
 const nP = (s.match(/^#\d+ /gm) || []).length / 2;
