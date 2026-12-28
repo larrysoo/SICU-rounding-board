@@ -574,10 +574,111 @@
       track: (pw && pw.track) || 'lib', problems: probs, due: dueToday, notResp: notResp, changes: ch, setbacks: setbacks };
   }
 
+
+  /* ---------- sheet output (plain text for the SOAP "P" section, Markdown sheet) ---------- */
+  var NEXT = {
+    mv: { 'Acute': 'Treat cause; lung-protective ventilation; reassess blockers daily', 'Ready to screen': 'SAT + SBT today', 'Weaning / trial': 'Continue SBT / PSV wean; assess extubation readiness (cough, secretions, airway)' },
+    nrs: { 'Acute': 'Continue NIV / HFNC; watch for failure (ROX, work of breathing)', 'Ready to screen': 'Wean to conventional O₂', 'Weaning / trial': 'Continue wean to conventional O₂' },
+    vaso: { 'Acute': 'Resuscitate to MAP ≥ 65; source control; reassess shock type', 'Ready to screen': 'Wean vasopressor to off, keep MAP ≥ 65', 'Weaning / trial': 'Continue vasopressor wean, keep MAP ≥ 65' },
+    rrt: { 'Acute': 'Continue RRT; reassess trial-off criteria daily', 'Ready to screen': 'Trial off CRRT; follow UO, K⁺, fluid balance', 'Weaning / trial': 'Trial off RRT; follow UO, K⁺, fluid balance' },
+    sed: { 'Acute': 'Lighten sedation toward RASS ≥ −2 when safe', 'Ready to screen': 'Stop / minimise sedative infusion; daily SAT', 'Weaning / trial': 'Continue weaning sedative infusion' },
+    mcs: { 'Acute': 'Continue MCS; daily weaning assessment', 'Ready to screen': 'MCS weaning trial', 'Weaning / trial': 'Continue MCS wean' }
+  };
+  function shortSupport(n) { return n.replace('Renal replacement therapy', 'RRT').replace('Mechanical circulatory support', 'MCS').replace('Mechanical ventilation', 'MV').replace('Sedation infusion', 'Sedation'); }
+  function trendLine(p, pr, presets) {
+    return (pr.ind || []).map(function (n) {
+      var x = indicatorSeries(p, n, presets, pr.startDk); if (!x) return null;
+      var v = x.values.filter(function (y) { return y.v !== null; });
+      if (!v.length) return null;
+      var arrow = { Improving: ' (improving)', Worsening: ' (worsening)', Unchanged: ' (unchanged)' }[x.trend] || '';
+      return n + ' ' + (v.length > 1 ? fmt(v[0].v) + '→' : '') + fmt(v[v.length - 1].v) + arrow;
+    }).filter(Boolean).join(', ');
+  }
+  function planItems(p, presets, S, pw) {
+    pw = pw || {}; var ds = days(p), dk = ds[ds.length - 1], n = ds.length - 1;
+    var P = [];
+    var pal = pw.track === 'pal';
+    if (pal) P.push({ title: 'Goals of care: palliative / comfort care', items: ['Comfort-focused plan; review each organ support for withdrawal', 'Symptom control: pain, dyspnoea, delirium, secretions', 'Family meeting and support'] });
+    (pw.problems || []).filter(function (x) { return x.status !== 'resolved'; }).forEach(function (pr) {
+      var c = pr.cycles[pr.cycles.length - 1], it = [];
+      it.push(c.intv + ' (since ' + c.startDk + ')');
+      var tl = trendLine(p, pr, presets); if (tl) it.push('Response: ' + tl);
+      if (c.decision) {
+        it.push('Checkpoint ' + c.cpDk + ': ' + decisionLabel(c.decision));
+        (c[c.decision] || []).forEach(function (t) { it.push('→ ' + t); });
+      } else it.push('Checkpoint ' + c.cpDk + (c.cpDk <= dk ? ' — due now' : '') + ' (' + c.cpHours + ' h): decide responding / partial / not responding');
+      P.push({ title: pr.name + (pr.organ ? ' [' + pr.organ.toLowerCase() + ']' : ''), items: it });
+    });
+    if (!pal) supportLanes(p, presets, S).forEach(function (l) {
+      if (l.stage === 'Liberated') return;
+      var it = [l.current];
+      if (l.stage === 'Observation') {
+        it.push('Off since D' + (l.off + 1) + '; observe until D' + (l.obsEnd + 1));
+        if (l.id === 'rrt') { it.push('After 72 h RRT-free: UNDERSCORE ≥ 2 favours dialysis catheter removal'); it.push('Success = no RRT for 7 days'); }
+      } else {
+        if (l.blockers.length) it.push('Blocked by: ' + l.blockers.join('; '));
+        var nx = NEXT[l.id] && NEXT[l.id][l.stage]; if (nx) it.push(nx);
+      }
+      P.push({ title: 'Liberation: ' + shortSupport(l.name) + ' — ' + l.stage, items: it });
+    });
+    var a = abcdef(p, dk, presets, S, (pw.abcdef || {})[dk]), ab = [];
+    var nm = { A: 'Pain assessment (CPOT)', B: 'SAT + SBT', C: 'Sedation', D: 'Delirium (CAM-ICU)', E: 'Early mobility', F: 'Family update' };
+    'ABCDEF'.split('').forEach(function (k) { var x = a[k]; if (x.c === 'ok' || x.c === 'none' && x.s === 'N/A') return; ab.push(k + ' ' + nm[k] + ': ' + x.s + (x.t ? ' (' + x.t + ')' : '')); });
+    if (ab.length) P.push({ title: 'ABCDEF bundle', items: ab });
+    var et = pw.eras && pw.eras.type, T = et && ERAS[et];
+    if (T) {
+      var sd = surgeryDate(p, et), pod = sd ? dayDiff(sd, dk) : null, er = [];
+      T.items.forEach(function (x, i) { var st = (pw.eras.status || {})[i]; if (st === 'Due' || st === 'Behind') er.push(x[0] + ' ' + x[1] + ' — ' + st.toLowerCase()); });
+      if (er.length) P.push({ title: 'ERAS (' + T.label + (pod !== null ? ', POD ' + pod : '') + ')', items: er });
+    }
+    if (!pal) {
+      var w = wardReadiness(p, presets, S, pw), left = w.filter(function (x) { return !x.ok; });
+      P.push({ title: 'Disposition', items: left.length ? ['Ward readiness ' + (w.length - left.length) + '/' + w.length + '; pending: ' + left.map(function (x) { return x.t; }).join('; ')] : ['Ward-ready: arrange transfer to ward'] });
+    }
+    return P;
+  }
+  function planText(p, presets, S, pw, opt) {
+    opt = opt || {}; var ds = days(p), dk = ds[ds.length - 1];
+    var P = planItems(p, presets, S, pw), s = '';
+    if (!opt.bare) s += 'P (SICU Pathway)  ' + dk + '  ICU day ' + ds.length + '  ·  ' + (pw && pw.track === 'pal' ? 'Palliative track' : 'Goal: liberation → ward') + '\n';
+    var start = opt.startAt || 1;
+    P.forEach(function (x, i) { s += '#' + (i + start) + ' ' + x.title + '\n' + x.items.map(function (t) { return '   - ' + t; }).join('\n') + '\n'; });
+    return s;
+  }
+  function sheetMD(p, presets, S, pw, sits) {
+    pw = pw || {}; var ds = days(p), dk = ds[ds.length - 1];
+    var s = '# SICU Pathway sheet — ' + (p.bed || '') + ' · ' + (p.name || '') + '\n\n';
+    s += dk + ' · ICU day ' + ds.length + ' · ' + (p.admitDx || '') + ' · ' + (pw.track === 'pal' ? 'Palliative track' : 'Goal: liberation → ward') + '\n\n';
+    (p.surgeries || []).forEach(function (x) { s += '- s/p ' + x.proc + ' (POD ' + dayDiff(x.date, dk) + ')\n'; });
+    s += '\n## Organ support\n\n| Support | Stage | Now | Blockers |\n|---|---|---|---|\n';
+    var L = supportLanes(p, presets, S);
+    if (!L.length) s += '| — | | | |\n';
+    L.forEach(function (l) { s += '| ' + shortSupport(l.name) + ' | ' + l.stage + ' | ' + l.current + ' | ' + (l.blockers.join('; ') || '—') + ' |\n'; });
+    var pr = (pw.problems || []);
+    if (pr.length) {
+      s += '\n## Problems\n';
+      pr.forEach(function (x) {
+        var c = x.cycles[x.cycles.length - 1];
+        s += '\n### ' + x.name + (x.status === 'resolved' ? ' (resolved ' + x.resolvedDk + ')' : ' — ' + (c.decision ? decisionLabel(c.decision) : 'checkpoint ' + c.cpDk)) + '\n\n';
+        s += 'Intervention: ' + c.intv + ' (since ' + c.startDk + ')\n\n';
+        if (x.ind.length) {
+          var ser = x.ind.map(function (n) { return indicatorSeries(p, n, presets, x.startDk); }).filter(Boolean);
+          if (ser.length) {
+            s += '| Indicator | ' + ser[0].values.map(function (v) { return 'D' + v.n; }).join(' | ') + ' | Trend |\n|---|' + ser[0].values.map(function () { return '---|'; }).join('') + '---|\n';
+            ser.forEach(function (y) { s += '| ' + y.name + ' | ' + y.values.map(function (v) { return v.v === null ? '—' : fmt(v.v); }).join(' | ') + ' | ' + y.trend + ' |\n'; });
+          }
+        }
+      });
+    }
+    if (sits && sits.length) { s += '\n## Situations & changes (last 3 days)\n\n'; sits.forEach(function (x) { s += '- ' + x.dk + ' ' + x.t + '\n'; }); }
+    s += '\n## Plan\n\n```\n' + planText(p, presets, S, pw, { bare: true }) + '```\n';
+    return s;
+  }
+
   var api = { DEFAULT_SETTINGS: DEFAULT_SETTINGS, STAGES: STAGES, SUPPORTS: SUPPORTS, IND: IND, TEMPLATES: TEMPLATES, ERAS: ERAS,
     days: days, dayNo: dayNo, lastDay: lastDay, prevDay: prevDay, dayDiff: dayDiff, latest: latest, num: num,
     vaDose: vaDose, vasoOn: vasoOn, dayState: dayState, uo24: uo24, balanceDay: balanceDay, cumBalance: cumBalance, fluidOverload: fluidOverload,
     blockers: blockers, supportLanes: supportLanes, problemLane: problemLane, indicatorSeries: indicatorSeries, changes: changes,
-    abcdef: abcdef, wardReadiness: wardReadiness, guessEras: guessEras, surgeryDate: surgeryDate, summary: summary, decisionLabel: decisionLabel, fmt: fmt, pfRatio: pfRatio };
+    planItems: planItems, planText: planText, sheetMD: sheetMD, abcdef: abcdef, wardReadiness: wardReadiness, guessEras: guessEras, surgeryDate: surgeryDate, summary: summary, decisionLabel: decisionLabel, fmt: fmt, pfRatio: pfRatio };
   root.PW = api;
 })(typeof window !== 'undefined' ? window : globalThis);

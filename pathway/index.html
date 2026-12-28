@@ -107,7 +107,7 @@ th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;l
   'use strict';
   var RB_KEY = 'larrys_sicu_rounds_v13_2b';   // Rounding Board data: read only, never written here
   var PW_KEY = 'sicu_pathway_v1';             // this app's own data
-  var VERSION = '0.1.0';
+  var VERSION = '0.2.0';
   var E = window.PW;
 
   var RB = { patients: [], vsPresets: [] }, SRC = '';
@@ -148,7 +148,7 @@ th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;l
       if (s.track === 'pal') pal++; else if (s.wardMet === s.wardTotal) ready++;
       s.on.forEach(function (l) { if (l.id === 'mv') mv++; if (l.id === 'vaso') va++; if (l.id === 'rrt') rrt++; });
     });
-    var h = '<div class="grid kpis" style="margin-bottom:16px">' +
+    var h = '<div class="row" style="margin-bottom:12px;justify-content:flex-end"><button data-act="unitSheet">📄 Unit plan sheet</button></div><div class="grid kpis" style="margin-bottom:16px">' +
       kpi(due.length, 'Checkpoints due') + kpi(nr, 'Problems not responding') + kpi(sb, 'Beds with setback today') +
       kpi(ready, 'Ward-ready') + kpi(pal, 'Palliative track') + kpi(mv + ' / ' + va + ' / ' + rrt, 'On MV / vasopressor / RRT') + '</div>';
     // Kanban
@@ -195,7 +195,7 @@ th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;l
     var p = findP(id); if (!p) return '<div class="sec empty">Patient not found. <a href="#/">Back</a></div>';
     var d = pw(id), ds = E.days(p), dk = ds[ds.length - 1];
     var h = '<div class="row" style="margin-bottom:12px"><a href="#/">← Unit dashboard</a><span style="flex:1"></span>' +
-      '<span class="src">Track</span><button class="sm ' + (d.track !== 'pal' ? 'on' : '') + '" data-act="track" data-v="lib">Liberation → ward</button><button class="sm ' + (d.track === 'pal' ? 'on' : '') + '" data-act="track" data-v="pal">Palliative / comfort care</button></div>';
+      '<button class="sm" data-act="sheet">📄 Sheet</button><span class="src">Track</span><button class="sm ' + (d.track !== 'pal' ? 'on' : '') + '" data-act="track" data-v="lib">Liberation → ward</button><button class="sm ' + (d.track === 'pal' ? 'on' : '') + '" data-act="track" data-v="pal">Palliative / comfort care</button></div>';
     h += '<div class="sec"><div class="row"><h2 style="font-size:19px;margin:0">' + esc(p.bed) + ' · ' + esc(p.name || '') + '</h2><span class="pill p-none">ICU D' + ds.length + '</span>' +
       (p.surgeries || []).slice(-1).map(function (s) { return '<span class="pill p-none">' + esc(s.proc) + ' · POD' + E.dayDiff(s.date, dk) + '</span>'; }).join('') + '</div>' +
       '<p class="sub" style="margin:6px 0 0">' + esc(p.admitDx || '') + (p.weight_kg ? ' · ' + esc(p.weight_kg) + ' kg' : '') + ' · data through ' + esc(dk) + '</p></div>';
@@ -385,6 +385,33 @@ th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;l
     savePw(); draft = null; drawModal(); render();
   }
 
+  /* ================= sheet output ================= */
+  var sheet = null;
+  function recentSits(p, d) {
+    var ds = E.days(p), from = ds[Math.max(0, ds.length - 3)], out = [];
+    ds.forEach(function (k, i) { if (i === 0 || k < from) return; E.changes(p, k, RB.vsPresets).forEach(function (c) { out.push({ dk: k, t: c.t }); }); });
+    (d.situations || []).forEach(function (x) { if (x.dk >= from) out.push({ dk: x.dk, t: x.t }); });
+    return out.sort(function (a, b) { return a.dk.localeCompare(b.dk); });
+  }
+  function sheetText() {
+    if (sheet.unit) {
+      var ps = activePatients();
+      if (sheet.mode === 'md') return ps.map(function (p) { var d = pw(p.id); return E.sheetMD(p, RB.vsPresets, S, d, recentSits(p, d)); }).join('\n---\n\n');
+      return ps.map(function (p) { return '=== ' + (p.bed || '') + ' · ' + (p.name || '') + ' ===\n' + E.planText(p, RB.vsPresets, S, pw(p.id)); }).join('\n');
+    }
+    var p = findP(sheet.pid), d = pw(sheet.pid);
+    return sheet.mode === 'md' ? E.sheetMD(p, RB.vsPresets, S, d, recentSits(p, d)) : E.planText(p, RB.vsPresets, S, d, { bare: sheet.mode === 'bare' });
+  }
+  function drawSheet() {
+    if (!sheet) { $('#modal').innerHTML = ''; return; }
+    var modes = sheet.unit ? [['plan', 'Plan (all beds)'], ['md', 'Markdown sheet']] : [['plan', 'Plan (SOAP P)'], ['bare', 'Plan items only'], ['md', 'Markdown sheet']];
+    var hint = { plan: 'Plain text in the Rounding Board SOAP format (#n problem, - item). Paste under P: in the progress note.', bare: 'Same items without the header line, to paste after the Rounding Board SOAP plan.', md: 'Full pathway sheet: supports, problems with indicator trends, recent changes, plan. Good for Obsidian.' }[sheet.mode];
+    $('#modal').innerHTML = '<div class="modal"><div style="max-width:860px"><div class="row"><h2 style="margin:0">📄 ' + (sheet.unit ? 'Unit plan sheet' : 'Pathway sheet') + '</h2><span style="flex:1"></span>' +
+      modes.map(function (m) { return '<button class="sm ' + (sheet.mode === m[0] ? 'on' : '') + '" data-act="sheetMode" data-v="' + m[0] + '">' + m[1] + '</button>'; }).join(' ') + '</div>' +
+      '<p class="sub" style="margin:8px 0">' + esc(hint) + '</p><textarea id="sheetTxt" style="min-height:420px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace" readonly>' + esc(sheetText()) + '</textarea>' +
+      '<div class="row" style="justify-content:flex-end;margin-top:10px"><span id="sheetMsg" class="src"></span><button data-act="cancelSheet">Close</button><button data-act="sheetDl">Download</button><button class="pri" data-act="sheetCopy">Copy</button></div></div></div>';
+  }
+
   /* ================= events ================= */
   document.addEventListener('click', function (ev) {
     var g = ev.target.closest('[data-go]'); if (g) { location.hash = '#/p/' + encodeURIComponent(g.getAttribute('data-go')); return; }
@@ -393,6 +420,15 @@ th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;l
     var pid = curPid(), d = pid ? pw(pid) : null;
     function prob() { return d.problems.filter(function (x) { return x.id === id; })[0]; }
     switch (act) {
+      case 'sheet': sheet = { pid: pid, mode: 'plan' }; drawSheet(); break;
+      case 'unitSheet': sheet = { unit: true, mode: 'plan' }; drawSheet(); break;
+      case 'sheetMode': sheet.mode = v; drawSheet(); break;
+      case 'cancelSheet': sheet = null; drawSheet(); break;
+      case 'sheetCopy': var ta = $('#sheetTxt'); ta.select(); var done = function () { $('#sheetMsg').textContent = 'Copied'; };
+        if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand('copy'); done(); }); else { document.execCommand('copy'); done(); } break;
+      case 'sheetDl': var nm = sheet.unit ? 'unit' : String(findP(sheet.pid).bed || 'patient').replace(/[^a-zA-Z0-9_-]+/g, '_');
+        var bl = new Blob([$('#sheetTxt').value], { type: 'text/plain;charset=utf-8' }), aa = document.createElement('a');
+        aa.href = URL.createObjectURL(bl); aa.download = 'pathway_' + nm + '_' + new Date().toISOString().slice(0, 10) + (sheet.mode === 'md' ? '.md' : '.txt'); document.body.appendChild(aa); aa.click(); aa.remove(); break;
       case 'track': d.track = v; savePw(); render(); break;
       case 'addProb': openAdd(pid); break;
       case 'addGraft': openAdd(pid, v === 'lt' ? 'graft_lt' : 'graft_kt'); break;

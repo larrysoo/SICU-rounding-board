@@ -22,4 +22,18 @@ assert.equal(L.vaso.stage, 'Liberated'); assert.equal(L.mv.stage, 'Observation')
 assert.ok(E.changes(p, '2026-01-02', []).some(c => c.t === 'Vasopressor off'));
 assert.equal(E.guessEras({ surgeries: [{ proc: 'Living donor liver transplant' }] }), 'lt');
 assert.equal(E.guessEras({ surgeries: [{ proc: "Hartmann's procedure" }] }), 'colorectal');
+// sheet / plan output
+p = mk({ '2026-01-01': day({ mv: 1, ne: 0.3, rass: -4 }), '2026-01-02': day({ mv: 1, ne: 0.15, rass: -3 }) });
+const pwd = { track: 'lib', problems: [{ id: 'a', name: 'Infection', organ: 'INFECTION', ind: ['NE'], startDk: '2026-01-01', status: 'active',
+  cycles: [{ intv: 'Meropenem', startDk: '2026-01-01', cpHours: 24, cpDk: '2026-01-02', decision: null }] }] };
+const txt = E.planText(p, [], S, pwd);
+assert.match(txt, /^P \(SICU Pathway\)/);
+assert.match(txt, /#1 Infection/);
+assert.match(txt, /due now/);
+assert.match(txt, /Response: NE 0\.3→0\.15 \(improving\)/);
+assert.match(txt, /Liberation: MV — Acute[\s\S]*Blocked by: RASS -3/);
+assert.match(txt, /#\d+ Disposition/);
+assert.ok(!/^P /.test(E.planText(p, [], S, pwd, { bare: true })));
+assert.match(E.planText(p, [], S, { track: 'pal' }), /palliative/);
+assert.match(E.sheetMD(p, [], S, pwd, []), /\| MV \| Acute \|/);
 console.log('pathway engine: all checks passed');
