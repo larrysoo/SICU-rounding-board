@@ -36,4 +36,9 @@ assert.match(txt, /#\d+ Disposition/);
 assert.ok(!/^P /.test(E.planText(p, [], S, pwd, { bare: true })));
 assert.match(E.planText(p, [], S, { track: 'pal' }), /palliative/);
 assert.match(E.sheetMD(p, [], S, pwd, []), /\| MV \| Acute \|/);
+// calendar-day arithmetic is time-zone safe (bug: UTC+8 moved checkpoints a day early)
+assert.equal(E.addDays('2026-12-30', 2), '2027-01-01');
+assert.equal(E.addDays('2026-12-31', 1), '2027-01-01');
+assert.equal(E.addDays('', 1), null);
+assert.equal(typeof E.store.load, 'function');
 console.log('pathway engine: all checks passed');
