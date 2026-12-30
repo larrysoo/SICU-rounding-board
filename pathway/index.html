@@ -107,7 +107,7 @@ th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;l
   'use strict';
   var RB_KEY = 'larrys_sicu_rounds_v13_2b';   // Rounding Board data: read only, never written here
   var PW_KEY = 'sicu_pathway_v1';             // this app's own data
-  var VERSION = '0.2.0';
+  var VERSION = '0.2.1';
   var E = window.PW;
 
   var RB = { patients: [], vsPresets: [] }, SRC = '';
@@ -116,13 +116,19 @@ th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;l
   S.obsDays = Object.assign({}, E.DEFAULT_SETTINGS.obsDays, (PWD.settings || {}).obsDays || {});
 
   function loadPw() { try { var x = JSON.parse(localStorage.getItem(PW_KEY) || 'null'); if (x && x.patients) return x; } catch (e) {} return { version: 1, patients: {}, settings: {} }; }
-  function savePw() { PWD.updatedAt = new Date().toISOString(); localStorage.setItem(PW_KEY, JSON.stringify(PWD)); }
+  /* Saved to IndexedDB (E.store). localStorage holds a best-effort mirror for older readers; on this origin it shares
+     a ~5 MB cap with the Rounding Board, so a full localStorage must never stop a save. */
+  function savePw() {
+    PWD.updatedAt = new Date().toISOString();
+    try { localStorage.setItem(PW_KEY, JSON.stringify(PWD)); } catch (e) { try { localStorage.removeItem(PW_KEY); } catch (e2) {} }
+    return E.store.save(PWD).catch(function (e) { alertMsg('Could not save on this device: ' + (e && e.message || e) + '. Use Export pathway to keep a copy.'); return false; }).then(function (ok) { return ok !== false; });
+  }
   function pw(id) { if (!PWD.patients[id]) PWD.patients[id] = { track: 'lib', problems: [], situations: [], eras: null, abcdef: {}, wardExtra: [] }; return PWD.patients[id]; }
   function uid(p) { return (p || 'x') + '_' + Math.random().toString(36).slice(2, 9); }
   function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(s) { return document.querySelector(s); }
-  function addDays(dk, n) { var d = new Date(dk + 'T00:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
-  function shortDate(dk) { if (!dk) return ''; var d = new Date(dk + 'T00:00:00'); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function addDays(dk, n) { return E.addDays(dk, n); }
+  function shortDate(dk) { if (!dk) return ''; var m = String(dk).match(/^\d{4}-(\d{2})-(\d{2})/); return m ? (+m[1]) + '/' + (+m[2]) : String(dk); }
   function cls(c) { return 'p-' + (c || 'none'); }
 
   function useRB(data, src) {
@@ -373,6 +379,7 @@ th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;l
   }
   function saveDraft() {
     var d = pw(draft.pid);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.startDk || '')) draft.startDk = E.lastDay(findP(draft.pid));
     var cyc = { intv: draft.intv || '(not set)', startDk: draft.startDk, cpHours: draft.cp, cpDk: addDays(draft.startDk, Math.ceil(draft.cp / 24)), decision: null, note: draft.note };
     if (draft.cycleOf) {
       var pr = d.problems.filter(function (x) { return x.id === draft.cycleOf; })[0];
@@ -473,7 +480,7 @@ th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;l
   function readFile(input, cb) { var f = input.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { try { cb(JSON.parse(r.result), f.name); } catch (e) { alertMsg('Could not read ' + f.name + ': ' + e.message); } input.value = ''; }; r.readAsText(f); }
   function alertMsg(t) { $('#modal').innerHTML = '<div class="modal"><div><p>' + esc(t) + '</p><div class="row" style="justify-content:flex-end"><button data-act="cancel">OK</button></div></div></div>'; }
   $('#fImport').addEventListener('change', function () { readFile(this, function (j, n) { if (!j || !Array.isArray(j.patients)) return alertMsg('This file is not a Rounding Board export.'); useRB(j, n); }); });
-  $('#fPw').addEventListener('change', function () { readFile(this, function (j) { if (!j || !j.patients) return alertMsg('This file is not a pathway export.'); Object.keys(j.patients).forEach(function (k) { PWD.patients[k] = j.patients[k]; }); if (j.settings) PWD.settings = j.settings; savePw(); location.reload(); }); });
+  $('#fPw').addEventListener('change', function () { readFile(this, function (j) { if (!j || !j.patients) return alertMsg('This file is not a pathway export.'); Object.keys(j.patients).forEach(function (k) { PWD.patients[k] = j.patients[k]; }); if (j.settings) PWD.settings = j.settings; savePw().then(function (ok) { if (ok) location.reload(); }); }); });
   $('#bExport').addEventListener('click', function () {
     var blob = new Blob([JSON.stringify(Object.assign({ app: 'sicu-pathway', exportedAt: new Date().toISOString() }, PWD), null, 1)], { type: 'application/json' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sicu-pathway-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
@@ -481,7 +488,16 @@ th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;l
   $('#bReload').addEventListener('click', function () { if (!readLocalRB()) alertMsg('No Rounding Board data on this device. Open this page from the same site as the Rounding Board, or open an export file.'); });
   $('#bDemo').addEventListener('click', function () { fetch('demo.json').then(function (r) { return r.json(); }).then(function (j) { useRB(j, 'Demo data (synthetic)'); }).catch(function () { alertMsg('demo.json not found next to this page.'); }); });
 
-  if (!readLocalRB()) render();
+  function applySettings() {
+    S = Object.assign({}, E.DEFAULT_SETTINGS, PWD.settings || {});
+    S.obsDays = Object.assign({}, E.DEFAULT_SETTINGS.obsDays, (PWD.settings || {}).obsDays || {});
+  }
+  function start() { if (!readLocalRB()) render(); }
+  E.store.load().then(function (x) {
+    if (x) PWD = x;
+    else if (Object.keys(PWD.patients).length) E.store.save(PWD).catch(function () {}); /* first run: move localStorage data into IndexedDB */
+    applySettings(); start();
+  }, function () { start(); });
 })();
 </script>
 </body>

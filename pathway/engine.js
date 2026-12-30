@@ -675,7 +675,37 @@
     return s;
   }
 
-  var api = { DEFAULT_SETTINGS: DEFAULT_SETTINGS, STAGES: STAGES, SUPPORTS: SUPPORTS, IND: IND, TEMPLATES: TEMPLATES, ERAS: ERAS,
+
+  /* ---------- storage: IndexedDB (no 5 MB localStorage cap shared with the Rounding Board on the same origin) ---------- */
+  var STORE_DB = 'sicu_pathway', STORE_OS = 'kv', STORE_KEY = 'data';
+  function idbOpen() {
+    return new Promise(function (res, rej) {
+      if (typeof indexedDB === 'undefined') return rej(new Error('IndexedDB not available'));
+      var r = indexedDB.open(STORE_DB, 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore(STORE_OS); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error || new Error('IndexedDB open failed')); };
+      r.onblocked = function () { rej(new Error('IndexedDB blocked')); };
+    });
+  }
+  function idbDo(mode, fn) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(STORE_OS, mode), os = tx.objectStore(STORE_OS), out;
+        var q = fn(os); if (q) q.onsuccess = function () { out = q.result; };
+        tx.oncomplete = function () { db.close(); res(out); };
+        tx.onerror = tx.onabort = function () { db.close(); rej(tx.error || new Error('IndexedDB write failed')); };
+      });
+    });
+  }
+  var store = {
+    load: function () { return idbDo('readonly', function (os) { return os.get(STORE_KEY); }).then(function (x) { return (x && x.patients) ? x : null; }); },
+    save: function (data) { var copy = JSON.parse(JSON.stringify(data)); return idbDo('readwrite', function (os) { return os.put(copy, STORE_KEY); }); }
+  };
+  /* Calendar-day arithmetic in UTC so a local time zone (e.g. UTC+8) cannot shift the date. */
+  function addDays(dk, n) { var d = new Date(dk + 'T00:00:00Z'); if (isNaN(d)) return null; d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+
+  var api = { store: store, addDays: addDays, DEFAULT_SETTINGS: DEFAULT_SETTINGS, STAGES: STAGES, SUPPORTS: SUPPORTS, IND: IND, TEMPLATES: TEMPLATES, ERAS: ERAS,
     days: days, dayNo: dayNo, lastDay: lastDay, prevDay: prevDay, dayDiff: dayDiff, latest: latest, num: num,
     vaDose: vaDose, vasoOn: vasoOn, dayState: dayState, uo24: uo24, balanceDay: balanceDay, cumBalance: cumBalance, fluidOverload: fluidOverload,
     blockers: blockers, supportLanes: supportLanes, problemLane: problemLane, indicatorSeries: indicatorSeries, changes: changes,
