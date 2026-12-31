@@ -1660,7 +1660,7 @@ function soapProblems(r){
   const add=(title,a,ks,flag)=>{const items=pl(ks);if(flag||items.length)P.push({title:title,a:a,p:items})};
   /* Hemodynamics */
   const shock=x.vasoN>0||x.mcsN>0;
-  add(shock?'Circulatory failure on '+[x.vasoN?'vasoactives (VIS '+visTxt(x.vis)+')':null,x.mcsN?'MCS ('+r.mcs+')':null].filter(Boolean).join(' + '):'Hemodynamics',
+  add(shock?'Circulatory failure on '+[x.vasoN?'vasoactives (VIS '+(x.vis==null?'—':x.vis)+')':null,x.mcsN?'MCS ('+r.mcs+')':null].filter(Boolean).join(' + '):'Hemodynamics',
       r.vitals+(x.vasoN?' · '+r.vaso:''),['hemo'],shock);
   /* Respiratory */
   const ards=x.pf!=null&&x.pf<=300?(x.pf<=100?'severe':x.pf<=200?'moderate':'mild')+' ARDS criteria (P/F '+x.pf+')':null;
