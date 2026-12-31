@@ -88,6 +88,30 @@
     var d = fn(+ps.amt, ps.amtu, +ps.vol, +s.rate, w);
     return isFinite(d) ? d : null;
   }
+  /* Unit a dose from vaDose is in: the preset's for a pump rate, else the charted unit, else the drug's default. */
+  function vaUnit(v, presets) {
+    var s = (v.snapshots || []).slice().sort(function (a, b) { return (b.time || '').localeCompare(a.time || ''); })[0];
+    if (s && num(s.dose_legacy) === null && num(s.dose) === null) {
+      var ps = (presets || []).filter(function (x) { return x.id === v.presetId; })[0];
+      if (ps) return ps.out;
+    }
+    return v.unit || (isVasopressin(v.drug) ? 'U/min' : 'μg/kg/min');
+  }
+  function isVasopressin(n) { return lc(n).indexOf('vasopressin') >= 0; }
+  /* VIS takes every agent per kg: μg/kg/min, and U/kg/min for vasopressin. null = cannot be converted
+     (no weight, or a unit that does not fit the drug). Same rules as visDose in ../index.html. */
+  function visDose(d, unit, isVaso, w) {
+    var u = String(unit || '').replace('mcg', 'μg').replace('µg', 'μg'), kg = num(w) > 0 ? +w : null;
+    if (d === 0) return 0;
+    if (isVaso) return u === 'mU/kg/min' ? d / 1000 : u === 'U/min' ? (kg ? d / kg : null) : null;
+    if (u === 'μg/kg/min') return d;
+    if (u === 'μg/kg/hr') return d / 60;
+    if (u === 'mg/kg/min') return d * 1000;
+    if (u === 'mg/kg/hr') return d * 1000 / 60;
+    if (u === 'μg/min') return kg ? d / kg : null;
+    if (u === 'mg/hr') return kg ? d * 1000 / 60 / kg : null;
+    return null;
+  }
   function latestWeight(p) {
     var d = days(p);
     for (var i = d.length - 1; i >= 0; i--) { var w = latest(p.days[d[i]].renal, 'weight_kg'); if (num(w) !== null) return +w; }
@@ -96,17 +120,24 @@
   function vasoOn(p, dk, presets) {
     var dy = p.days[dk]; var out = { on: false, ne: 0, vis: 0, drugs: [] };
     if (!dy || !dy.hemo) return out;
+    var w = num(p.weight_kg) || latestWeight(p), miss = false;
     (dy.hemo.vasoactives || []).forEach(function (v) {
       if (v.active === false) return;
       var c = drugClass(v.drug); if (!c) return;
       var d = vaDose(p, v, presets);
-      if (d === null || d <= 0) return;
+      if (d === null) { // running on a pump rate, but the per-kg dose needs a weight
+        var sn = (v.snapshots || []).slice().sort(function (a, b) { return (b.time || '').localeCompare(a.time || ''); })[0];
+        if (c.vm && !w && sn && num(sn.rate) > 0) miss = true;
+        return;
+      }
+      if (d <= 0) return;
       out.drugs.push({ name: v.drug, dose: d, cls: c.c });
-      out.vis += c.vm * d;
+      var x = c.vm ? visDose(d, vaUnit(v, presets), isVasopressin(v.drug), w) : 0;
+      if (x === null) miss = true; else out.vis += c.vm * x;
       if (c.c === 'vaso') out.on = true;
       if (c.ne) out.ne += d;
     });
-    out.vis = Math.round(out.vis * 10) / 10;
+    out.vis = miss ? null : Math.round(out.vis * 10) / 10; // never a partial score
     out.ne = Math.round(out.ne * 1000) / 1000;
     return out;
   }
@@ -300,7 +331,7 @@
   }
   function isWeaning(id, a, b) {
     if (!a || !b) return false;
-    if (id === 'vaso') return b.vaso.vis < a.vaso.vis;
+    if (id === 'vaso') return b.vaso.vis !== null && a.vaso.vis !== null && b.vaso.vis < a.vaso.vis;
     if (id === 'nrs') return b.resp.kind === 'hfnc' && a.resp.kind === 'niv';
     if (id === 'mv') return /psv|cpap|spont|sbt|t-piece/i.test(b.resp.mode || '');
     if (id === 'sed') return b.rass !== null && a.rass !== null && b.rass > a.rass;
