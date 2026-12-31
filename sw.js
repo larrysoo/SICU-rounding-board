@@ -1,5 +1,5 @@
 // Service Worker — Larry's SICU rounds
-const CACHE = 'sicu-rounds-v15-16-1';
+const CACHE = 'sicu-rounds-v15-16-2';
 const ASSETS = [
   './',
   './index.html',
